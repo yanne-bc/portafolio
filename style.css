@@ -284,7 +284,7 @@ h1 { margin: 0; font-size: inherit; line-height: 0; }
   left: 0;
   bottom: -7px;
   width: 100%;
-  height: 14px;
+  height: 12px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10'%3E%3Cpath d='M0 5 Q12.5 -3 25 5 T50 5 T75 5 T100 5' fill='none' stroke='%23cae62d' stroke-width='2.5'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-size: 50px 8px;
@@ -2286,7 +2286,6 @@ header .btn-contacto { display: none; }
   .card-wrapper {
     width: clamp(80px, 60vw, 310px);
     margin-top: -1320px;
-    animation: none;
     grid-area: 1 / 1 / 3 / 2;
   }
   .card-wrapper:hover {transform: translateY(20px);}
@@ -2731,7 +2730,6 @@ header .btn-contacto { display: none; }
     width: 230px;
     height: 230px;
     margin-top: -230px;
-    animation: none;
     grid-area: 1 / 1;
   }
   .card-wrapper:hover {transform: translateY(0px);}

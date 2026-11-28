@@ -284,7 +284,7 @@ h1 { margin: 0; font-size: inherit; line-height: 0; }
   left: 0;
   bottom: -7px;
   width: 100%;
-  height: 8px;
+  height: 14px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10'%3E%3Cpath d='M0 5 Q12.5 -3 25 5 T50 5 T75 5 T100 5' fill='none' stroke='%23cae62d' stroke-width='2.5'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-size: 50px 8px;

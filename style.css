@@ -47,14 +47,14 @@ button {
   font-family: Montserrat;
 }
 
-
-
 :root {
   --guinda: #811634;
   --rosa: #DD7A8C;
   --rosa-light: #f0adb8;
   --rosa-border: rgba(192, 72, 106, 0.35);
   --verde-acento:#cce734; 
+  --parrafo: #d4d4d8;
+  --subtitulo:#f8fafc;
 }
 
 body {
@@ -269,25 +269,8 @@ h1 { margin: 0; font-size: inherit; line-height: 0; }
 .hero-right p {
   font-size: 1.1em;
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.8);
-  font-weight: 300;
-}
-
-.highlight {
-  position: relative;
-  display: inline-block;
-}
-
-.highlight::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -7px;
-  width: 100%;
-  height: 12px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10'%3E%3Cpath d='M0 5 Q12.5 -3 25 5 T50 5 T75 5 T100 5' fill='none' stroke='%23cae62d' stroke-width='2.5'/%3E%3C/svg%3E");
-  background-repeat: repeat-x;
-  background-size: 50px 8px;
+  color: var(--parrafo);
+  font-weight: 400;
 }
 
 .btn-hero {
@@ -449,7 +432,7 @@ h1 { margin: 0; font-size: inherit; line-height: 0; }
   font-size: 1em;
   line-height: 1.8;
   color: #333;
-  font-weight: 400;
+  font-weight: 500;
 }
 
 .sobre-right .btn-contacto {
@@ -461,6 +444,11 @@ h1 { margin: 0; font-size: inherit; line-height: 0; }
 
 .sobre-right .btn-contacto svg path {
   stroke: #D44F65;
+}
+
+.sobre-right .btn-contacto:hover{
+  color: #D44F65;
+  background: rgba(212, 79, 101, 0.4);
 }
 
 .mini-metricas {
@@ -488,7 +476,7 @@ h1 { margin: 0; font-size: inherit; line-height: 0; }
 .mini-metrica span:last-child {
   font-family: Montserrat;
   font-size: 0.7em;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: #D44F65;
@@ -802,7 +790,7 @@ h1 { margin: 0; font-size: inherit; line-height: 0; }
 .subtitulo-seccion {
   font-family: Montserrat;
   font-size: 1.2em;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.75);
   max-width: 900px;
   text-align: center;
   line-height: 1.6;
@@ -1051,7 +1039,7 @@ h1 { margin: 0; font-size: inherit; line-height: 0; }
 }
 
 .proyecto-body p {
-  color: rgba(255, 255, 255, 0.45);
+  color: #d4d4d8;
   font-family: Montserrat;
   font-size: 1.20em;
   line-height: 1.5;
@@ -1059,7 +1047,7 @@ h1 { margin: 0; font-size: inherit; line-height: 0; }
 
 .proyecto-body h3 {
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.8);
+  color:#f8fafc;
   font-size: 1.25em;
 }
 
@@ -1160,14 +1148,14 @@ h1 { margin: 0; font-size: inherit; line-height: 0; }
 .contacto-left>p {
   font-size: 1.25em;
   font-weight: 300;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.75);
   line-height: 1.6;
   max-width: 420px;
 }
 
 /* divider */
 .contacto-divider {
-  width: 50px;
+  width: 200px;
   height: 1px;
   background: var(--rosa);
 }
@@ -1186,7 +1174,7 @@ h1 { margin: 0; font-size: inherit; line-height: 0; }
   gap: 14px;
   padding: 10px 14px;
   border-radius: 12px;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.7);
   text-decoration: none;
   font-size: 1em;
   font-weight: 400;
@@ -1235,7 +1223,7 @@ h1 { margin: 0; font-size: inherit; line-height: 0; }
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1.5px;
-  color: rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.4);
 }
 
 .link-value {
@@ -1251,7 +1239,7 @@ h1 { margin: 0; font-size: inherit; line-height: 0; }
 .contacto-right form {
   width: 100%;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 20px;
   padding: 36px;
   backdrop-filter: blur(20px);
@@ -1278,7 +1266,7 @@ h1 { margin: 0; font-size: inherit; line-height: 0; }
   left: 16px;
   font-size: 0.9em;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.5);
   pointer-events: none;
   transition: top 0.2s, font-size 0.2s, color 0.2s;
   letter-spacing: 0.3px;
@@ -1300,7 +1288,7 @@ h1 { margin: 0; font-size: inherit; line-height: 0; }
 .contacto-right select {
   width: 100%;
   padding: 22px 16px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.04);
   font-family: 'Montserrat', sans-serif;
@@ -1313,7 +1301,7 @@ h1 { margin: 0; font-size: inherit; line-height: 0; }
 
 .contacto-right select {
   padding: 14px 16px;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.5);
   cursor: pointer;
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
@@ -2235,12 +2223,12 @@ header .btn-contacto { display: none; }
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.8); /* Ajusta la opacidad a tu gusto */
-  backdrop-filter: blur(2px); /* Opcional: da un efecto elegante de desenfoque por detrás */
+  background-color: rgba(0, 0, 0, 0.8); 
+  backdrop-filter: blur(2px); 
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s ease, visibility 0.3s ease;
-  z-index: 98; /* Debe estar detrás del menú pero delante del contenido */
+  z-index: 98; 
 }
 
 /* Cuando el overlay está activo */
@@ -2249,10 +2237,8 @@ header .btn-contacto { display: none; }
   visibility: visible;
 }
 
-/* Asegúrate de que tu menú (.nav-list) tenga un z-index superior al overlay */
 .nav-list {
   z-index: 99;
-  /* ... tus otros estilos de transición y posicionamiento ... */
 }
 
   /* Hero */
@@ -2309,9 +2295,20 @@ header .btn-contacto { display: none; }
     height: 70px;
   }
 
+  /* PRESS ACTIVE*/
+ 
+  .btn-hero:active {
+    transform: translateY(2px) scale(0.97);
+    filter: brightness(0.88);
+    transition: transform 80ms ease, filter 80ms ease;
+  }
+    .btn-contacto:active {
+    transform: translateY(2px) scale(0.97);
+    background-color:  rgba(221, 122, 140, 0.3);
+  }
+
   /* Hero */
   #hero {top: 70px; height: 90vh;}
-
   #hero-content {padding: 50px 30px; gap:0; background-image:none;}
 
  .hero-left {
@@ -2794,6 +2791,66 @@ header .btn-contacto { display: none; }
   #contacto {padding: 30px;}
   #contacto h2 {font-size: 1.7em;}
   .contacto-right form {padding: 18px;}
+
+/* contact links: fila horizontal de solo iconos */
+.contacto-links {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center; /* cámbialo a flex-start si los quieres alineados a la izquierda */
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contacto-links li a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  transition: transform 0.2s ease, color 0.25s ease;
+}
+
+.contacto-links li a:hover {
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+.contacto-links li a:hover .icono-contacto {
+  background: var(--rosa);
+  border-color: var(--rosa);
+}
+
+.icono-contacto {
+  width: 42px;
+  height: 42px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.icono-contacto svg {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+  display: block;
+}
+
+/* Oculta los textos sin perderlos del HTML */
+.link-text {
+  display: none;
+}
+
 
   /* Footer */
   #footer-cta {padding: 30px;}

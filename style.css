@@ -225,6 +225,22 @@ header.autohide {
 
 h1 { margin: 0; font-size: inherit; line-height: 0; }
 
+h1 {
+  position: absolute;
+  left: 50%;
+  top: 87.5%;
+  transform: translateX(-50%);
+  z-index: 2;
+  font-size: 0.7em;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+}
+
+
+
 .hero-left {
   display: flex;
   flex-direction: column;
@@ -1721,7 +1737,7 @@ footer {
 
 /*–––––––––––  ANIMACION INICIO ––––––––––––––––––––––––––––––*/
 
-.hero-left h1 {
+.hero-left {
   animation: fadeUp 0.6s ease 0.4s both;
 }
 
@@ -2304,7 +2320,7 @@ header .btn-contacto { display: none; }
   }
     .btn-contacto:active {
     transform: translateY(2px) scale(0.97);
-    background-color:  rgba(221, 122, 140, 0.3);
+    background:  rgba(221, 122, 140, 0.3);
   }
 
   /* Hero */

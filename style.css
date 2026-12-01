@@ -223,13 +223,26 @@ header.autohide {
     radial-gradient(ellipse 30% 50% at 53% 55%, rgba(129, 22, 52, 0.35) 0%, transparent 65%);
 }
 
+#hero::after {
+  content: "";
+  position: absolute;
+  bottom: -40px; 
+  width: 3000px;
+  height: 1000px;  
+  background-image: url('imagenes/rayon-2.png');
+  background-repeat: no-repeat;
+  background-size: cover; 
+  background-position: bottom center;
+  pointer-events: none; 
+  opacity: 25%;
+}
+
 h1 { margin: 0; font-size: inherit; line-height: 0; }
 
 h1 {
   position: absolute;
-  left: 50%;
-  top: 88%;
-  transform: translateX(-50%);
+  right: 5%;
+  top: 85%;
   z-index: 2;
   font-size: 0.7em;
   font-weight: 500;
@@ -1869,6 +1882,10 @@ header {
     width: clamp(200px, 30vw, 347px);
   }
   .card-wrapper:hover {transform: scale(1) translateY(10px);}
+  #hero::after {
+  width: 2000px;
+  height: 1000px;  
+}
 
   /* Sobre mí */
   #sobre-mi-content {padding: 0 80px;}
@@ -1973,6 +1990,10 @@ header {
   .hero-left{width: 270px;}
   .hero-right{width: 270px;}
   #hero-content{gap:20px; padding: 0 80px;}
+    #hero::after {
+  width: 1800px;
+  height: 1000px;  
+}
 
   /* ── SOBRE MÍ ── */
 #sobre-mi-content { gap:30px; padding: 0 60px; }
@@ -2285,6 +2306,7 @@ header .btn-contacto { display: none; }
   width: clamp(300px, 60vw, 28px);
   place-items: center;
 }
+
   .card-wrapper {
     width: clamp(80px, 60vw, 310px);
     margin-top: -1320px;
@@ -2740,8 +2762,8 @@ header .btn-contacto { display: none; }
 h1 {
   left: 50%;
   top: 85%;
-  transform: translateX(-50%);
-  font-size: 0.6em;
+  transform: translateX(-65%);
+  font-size: 0.5em;
   
 }
 

@@ -156,12 +156,61 @@ window.addEventListener('scroll', () => {
   }
 });
 
-// FORMULARIO
-document.getElementById('contacto-form').addEventListener('submit', function(e) {
-  e.preventDefault();
-  this.style.display = 'none';
-  document.getElementById('form-success').style.display = 'flex';
-});
+// FORMULARIO DE CONTACTO CON FORMSPREE
+const contactoForm = document.getElementById('contacto-form');
+const formSuccess = document.getElementById('form-success');
+
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mqpqvnqn';
+
+if (contactoForm) {
+	contactoForm.addEventListener('submit', async function (e) {
+		e.preventDefault();
+
+		if (!this.checkValidity()) {
+			this.reportValidity();
+			return;
+		}
+
+		const submitBtn = this.querySelector('button[type="submit"]');
+		const textoOriginal = submitBtn ? submitBtn.textContent : '';
+
+		if (submitBtn) {
+			submitBtn.disabled = true;
+			submitBtn.textContent = 'Enviando...';
+		}
+
+		const formData = new FormData(this);
+
+		try {
+			const respuesta = await fetch(FORMSPREE_ENDPOINT, {
+				method: 'POST',
+				body: formData,
+				headers: {
+					Accept: 'application/json',
+				},
+			});
+
+			if (!respuesta.ok) {
+				throw new Error('Error al enviar el formulario');
+			}
+
+			this.reset();
+			this.style.display = 'none';
+
+			if (formSuccess) {
+				formSuccess.style.display = 'flex';
+			}
+		} catch (error) {
+			console.error('Error en el envío:', error);
+			alert('No se pudo enviar tu mensaje. Inténtalo de nuevo o escríbeme directo por WhatsApp o correo.');
+
+			if (submitBtn) {
+				submitBtn.disabled = false;
+				submitBtn.textContent = textoOriginal;
+			}
+		}
+	});
+}
 
 // SCROLL REVEAL
 const reveals = document.querySelectorAll(

@@ -541,40 +541,42 @@
 	<!-- RIGHT / FORM -->
 	<div class="contacto-right">
 		<form id="contacto-form">
-
-			<div class="field-wrap">
-  <input type="text" placeholder=" " required>
-  <label>Tu nombre completo *</label>
-</div>
-<div class="field-wrap">
-  <input type="email" placeholder=" " required>
-  <label>Tu email *</label>
-</div>
-
-			<select required>
-				<option value="" disabled selected>Tipo de proyecto *</option>
-				<option value="uxui">UX/UI Design</option>
-				<option value="branding">Branding</option>
-				<option value="web">Desarrollo Web</option>
-				<option value="otro">Otro</option>
-			</select>
-
-			<div class="field-wrap">
-				<textarea placeholder=" " required></textarea>
-				<label>Cuéntame sobre tu proyecto *</label>
-			</div>
-
-			<button type="submit">Enviar mi proyecto</button>
-		</form>
-
-		<div class="form-success" id="form-success">
-			<div class="check">
-				<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-			</div>
-			<h4>¡Gracias por escribir!</h4>
-			<p>He recibido tu mensaje y te responderé<br>en menos de 24h.</p>
-		</div>
+	<div class="field-wrap">
+		<input id="nombre" name="nombre" type="text" placeholder=" " required>
+		<label for="nombre">Tu nombre completo *</label>
 	</div>
+
+	<div class="field-wrap">
+		<input id="email" name="email" type="email" placeholder=" " required>
+		<label for="email">Tu email *</label>
+	</div>
+
+	<select name="tipo_proyecto" required>
+		<option value="" disabled selected>Tipo de proyecto *</option>
+		<option value="uxui">UX/UI Design</option>
+		<option value="branding">Branding</option>
+		<option value="web">Desarrollo Web</option>
+		<option value="otro">Otro</option>
+	</select>
+
+	<div class="field-wrap">
+		<textarea id="mensaje" name="mensaje" placeholder=" " required></textarea>
+		<label for="mensaje">Cuéntame sobre tu proyecto *</label>
+	</div>
+
+	<!-- Campo oculto antispam -->
+	<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+	<button type="submit">Enviar mi proyecto</button>
+</form>
+
+<div class="form-success" id="form-success">
+	<div class="check">
+		<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+	</div>
+	<h4>¡Gracias por escribir!</h4>
+	<p>He recibido tu mensaje y te responderé<br>en menos de 24h.</p>
+</div>
 
 </section>
 <!-- TERMINA CONTACTO -->

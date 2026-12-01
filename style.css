@@ -228,7 +228,7 @@ h1 { margin: 0; font-size: inherit; line-height: 0; }
 h1 {
   position: absolute;
   left: 50%;
-  top: 87.5%;
+  top: 88%;
   transform: translateX(-50%);
   z-index: 2;
   font-size: 0.7em;
@@ -2737,6 +2737,14 @@ header .btn-contacto { display: none; }
   z-index: 2;   
   pointer-events: none; 
 }
+h1 {
+  left: 50%;
+  top: 82%;
+  transform: translateX(-50%);
+  font-size: 0.6em;
+  
+}
+
 .sobre-bg {z-index:3;}
 #sobre-mi-content {z-index: 4;}
   .card-wrapper {

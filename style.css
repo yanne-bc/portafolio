@@ -219,9 +219,9 @@ header.autohide {
   padding: 60px 250px;
   overflow: visible;
   background-color: #000000;
-  background-image:
-    radial-gradient(ellipse 30% 50% at 53% 55%, rgba(129, 22, 52, 0.35) 0%, transparent 65%);
 }
+
+
 
 #hero::after {
   content: "";
@@ -1063,7 +1063,7 @@ h1 {
   overflow: hidden;
 }
 
-.card-proyecto:last-child {
+.card-proyecto:nth-child(2) {
   flex-direction: row-reverse;
 }
 
@@ -2295,14 +2295,14 @@ header .btn-contacto { display: none; }
 
  .hero-left {
   grid-area: 1 / 2; 
-  margin-top: 160px;
+  margin-top: 200px;
   width: clamp(100px, 60vw, 280px);
   }
 
   .hero-right {
   gap: 10px;
   grid-area: 2 / 2;
-  margin-top: -530px;
+  margin-top: clamp(-560px, 2vw, -660px);
   width: clamp(300px, 60vw, 28px);
   place-items: center;
 }
@@ -2351,7 +2351,7 @@ header .btn-contacto { display: none; }
 
  .hero-left {
   grid-area: 1 / 2; 
-  margin-top: 50px;
+  margin-top: 110px;
   width: clamp(150px, 40vw, 300px);
   }
   
@@ -2722,13 +2722,20 @@ header .btn-contacto { display: none; }
   }
 .card-wrapper:active {transform: translateY(20px);}
 .hero-left {margin-top: -10px;}
-.hero-right {margin-top: -630px;}
+.hero-right {margin-top: -690px;}
 .sobre-right {
   align-items: center;
   gap:15px;
   max-width: 700px;
 }
 .sobre-left { width: 285px; }
+h1 {
+  left: 50%;
+  top: 85%;
+  transform: translateX(-60%);
+  font-size: 0.5em;
+  
+}
 .hola-titulo { width: 130px; }
 #sobre-mi{ padding: 20px 40px; }
 }
@@ -2758,13 +2765,7 @@ header .btn-contacto { display: none; }
   background-position: bottom center;
   z-index: 2;   
   pointer-events: none; 
-}
-h1 {
-  left: 50%;
-  top: 85%;
-  transform: translateX(-65%);
-  font-size: 0.5em;
-  
+  opacity: 100%;
 }
 
 .sobre-bg {z-index:3;}

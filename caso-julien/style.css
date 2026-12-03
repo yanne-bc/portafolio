@@ -897,7 +897,7 @@ header {
   .caso-hero-left { gap: 20px; flex: 1; }
   .caso-hero-left h1 { font-size: 2.8em; }
   .caso-hero-right { flex-shrink: 0; }
-  .caso-hero-right img { width: 500px; }
+  .caso-hero-right img { width: 550px; }
   .caso-desc { font-size: 0.9em; max-width: 100%; }
   .caso-meta-bar { margin-top: 40px; }
   .meta-item { padding: 0 20px; }
@@ -908,14 +908,14 @@ header {
   .seccion-contenido h2 { font-size: 2em; }
   .insight-cards, .propuesta-grid, .reflexion-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .insight-card, .propuesta-item, .reflexion-item { padding: 22px 18px; }
-  .wireframes-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .wireframes-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .wireframe-phone { width: 100px; }
   .sistema-visual { grid-template-columns: 1fr; gap: 20px; }
   .pantallas-grid { gap: 16px; }
   .pantalla-item img { flex: 1; width: 200px; }
   #navegacion-casos { padding: 50px 40px; }
   .footer-inner { padding: 24px 40px; }
-  .diseno-par { grid-template-columns: 1fr 150px; gap: 16px; }
+  .diseno-par { grid-template-columns: 1fr 175px; gap: 16px; }
 }
 
 /* 768px — tablet vertical */
@@ -930,7 +930,7 @@ header {
   .caso-hero-left h1 { font-size: 2.6em; line-height: 1.05; }
   .caso-desc { max-width: 100%; }
   .caso-hero-right { width: 100%; display: flex; justify-content: center; }
-  .caso-hero-right img { width: 80%; max-width: 400px; }
+  .caso-hero-right img { width: 100%; max-width: 560px;}
   .caso-meta-bar { flex-direction: column; gap: 0; margin-top: 28px; padding: 0; }
   .meta-item { flex-direction: row; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); }
   .meta-item:last-child { border-bottom: none; }
@@ -942,12 +942,13 @@ header {
   .seccion-label { flex-direction: row; align-items: center; gap: 12px; padding-top: 0; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
   .seccion-label .num { font-size: 1.8em; color: rgba(255,255,255,0.15); }
   .seccion-label .label { font-size: 0.62em; }
-  .seccion-contenido { gap: 18px; }
+  .seccion-contenido { gap: 38px; }
+  .flujo-titulo{margin-bottom: -38px;}
   .seccion-contenido h2 { font-size: 1.7em; line-height: 1.15; }
   .seccion-contenido > p { font-size: 0.9em; max-width: 100%; }
   .insight-cards, .propuesta-grid, .reflexion-grid { grid-template-columns: 1fr; gap: 12px; }
   .insight-card, .propuesta-item, .reflexion-item { padding: 22px 18px; }
-  .wireframes-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 75%; margin: 0 auto; }
+  .wireframes-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 95%; margin: 0 auto; }
   .wireframe-phone { border-radius: 14px; width: 120px; }
   .sistema-visual { grid-template-columns: 1fr; gap: 20px; padding: 18px; }
   .color-chip span { font-size: 0.48em; }
@@ -962,7 +963,7 @@ header {
   .footer-inner { flex-direction: column; gap: 14px; text-align: center; padding: 24px; align-items: center; }
   .flujo { gap: 8px; }
   .flujo-paso { padding: 12px 18px; font-size: 0.7em; }
-  .diseno-par { grid-template-columns: 1fr 170px; gap: 12px; }
+  .diseno-par { grid-template-columns: 1fr 160px; gap: 12px; }
   .diseno-par .boceto-frame img { width: calc(100% - 20px); margin: 10px; }
 }
 
@@ -987,7 +988,8 @@ header {
   .footer-inner { padding: 20px 16px; }
   .diseno-par { grid-template-columns: 1fr; }
   .diseno-par .boceto-frame:last-child { width: 50%; margin: 0 auto; }
-  .flujo { flex-direction: column; align-items: flex-start; }
+  .flujo { flex-direction: column; align-items: center;}
+  .flujo-titulo {text-align: center;}
   .flujo-flecha { transform: rotate(90deg); margin-left: 20px; }
 }
 
@@ -995,5 +997,5 @@ header {
 @media (max-width: 360px) {
   .caso-hero-left h1 { font-size: 1.8em; }
   .seccion-contenido h2 { font-size: 1.25em; }
-  .wireframes-grid { grid-template-columns: 1fr 1fr; max-width: 70%; gap: 10px; }
+  .wireframes-grid { grid-template-columns:  4fr; max-width: 80%; gap: 10px; }
 }

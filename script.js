@@ -212,6 +212,19 @@ if (contactoForm) {
 	});
 }
 
+// MENSAJE PARA WSP
+const idea = document.getElementById('idea');
+	const enviar = document.getElementById('enviar');
+
+	function irAWhatsApp() {
+		const texto = idea.value.trim();
+		const url = 'https://wa.me/51913506314' + (texto ? '?text=' + encodeURIComponent(texto) : '');
+		window.open(url, '_blank', 'noopener');
+	}
+
+	enviar.addEventListener('click', irAWhatsApp);
+	idea.addEventListener('keydown', e => { if (e.key === 'Enter') irAWhatsApp(); });
+
 // SCROLL REVEAL
 const reveals = document.querySelectorAll(
   '#sobre-mi img, .sobre-right, .card-info, #skills, ' +

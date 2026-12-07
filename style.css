@@ -1516,13 +1516,13 @@ footer {
   outline: none;
   color: #fff;
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.78em;
+  font-size: 0.9em;
   font-weight: 300;
-  width: 230px;
+  width: 300px;
 }
 
 .newsletter input::placeholder {
-  color: #444;
+  color: rgba(255, 255, 255, .55);
 }
 
 .newsletter button {
@@ -1545,35 +1545,7 @@ footer {
   transform: scale(1.06);
 }
 
-/* social */
-.redes-sociales {
-  display: flex;
-  gap: 10px;
-}
 
-.redes-sociales a {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.25s, border-color 0.25s, transform 0.2s;
-}
-
-.redes-sociales a:hover {
-  background: #c0486a;
-  border-color: #c0486a;
-  transform: translateY(-3px);
-}
-
-.redes-sociales svg {
-  width: 20px;
-  height: 20px;
-  fill: #fff;
-}
 
 /* ── INFO COLS ────────────────────────────── */
 #footer-top {
@@ -1621,7 +1593,7 @@ footer {
 .footer-col>p {
   font-size: 0.8em;
   font-weight: 300;
-  color: #666;
+  color: #999;
   line-height: 1.8;
   max-width: 210px;
 }
@@ -1644,7 +1616,7 @@ footer {
 .footer-col ul li {
   font-size: 0.8em;
   font-weight: 300;
-  color: #666;
+  color: #999;
   text-decoration: none;
   transition: color 0.25s;
   display: inline-block;
@@ -1653,7 +1625,7 @@ footer {
 }
 
 .footer-col ul li a {
-  color: #666;
+  color: #999;
   text-decoration: none;
   transition: color 0.25s;
   display: inline-block;
@@ -1694,10 +1666,37 @@ footer {
   color: var(--rosa);
 }
 
-.contact-item span {
+.contact-item span,
+.contact-item a {
   font-size: 0.8em;
   font-weight: 300;
-  color: #666;
+  color: #999;
+}
+
+.contact-item a {
+  text-decoration: none;
+  transition: color 0.25s;
+  display: inline-block;
+  position: relative;
+}
+
+.contact-item a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #c0486a;
+  transition: width 0.3s ease;
+}
+
+.contact-item a:hover {
+  color: #ddd;
+}
+
+.contact-item a:hover::after {
+  width: 100%;
 }
 
 /* ── BOTTOM ───────────────────────────────── */
@@ -2698,6 +2697,7 @@ header .btn-contacto { display: none; }
   .footer-deco-2 {
     display: none;
   }
+
 
   /* Footer bottom */
   #footer-bottom {

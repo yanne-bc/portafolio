@@ -1018,12 +1018,23 @@ h1 {
 #proyectos {
   display: flex;
   flex-direction: column;
-  row-gap: 30px;
+  row-gap: 60px;
   justify-content: center;
   align-items: center;
   background-color: #0e0408;
   position: relative;
-  padding: 50px 450px;
+  padding: 50px 0; 
+  overflow-x: hidden;
+}
+.proyectos-contenido {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 450px;
+  display: flex;
+  flex-direction: column;
+  row-gap: 30px;
+  justify-content: center;
+  align-items: center;
 }
 
 #proyectos .titulos {
@@ -1076,7 +1087,7 @@ h1 {
 
 .proyecto-body h3 {
   text-transform: uppercase;
-  color:#f8fafc;
+  color: #f8fafc;
   font-size: 1.25em;
 }
 
@@ -1098,16 +1109,18 @@ h1 {
   padding: 40px 50px;
 }
 
-.proyecto-body button {
+.proyecto-body .btn {
   display: flex;
   align-items: center;
   gap: 8px;
   width: fit-content;
   padding: 10px 24px;
   border-radius: 40px;
+  font-family: Montserrat;
   font-size: 0.9em;
   font-weight: 600;
   text-transform: uppercase;
+  text-decoration: none;
   letter-spacing: 1.5px;
   margin-top: 20px;
   background: transparent;
@@ -1116,10 +1129,298 @@ h1 {
   transition: background 0.25s, border-color 0.25s, transform 0.2s;
 }
 
-.proyecto-body button:hover {
+.proyecto-body .btn:hover,
+.proyecto-body .btn:focus-visible {
   background: rgba(221, 122, 140, 0.1);
   border-color: var(--rosa);
   transform: translateY(-2px);
+}
+
+
+/* ===== ARTE VISUAL: carrusel doble ===== */
+#arte-visual {
+  /* Ajustes rápidos del carrusel */
+  --alto: 360px;        /* alto de las imágenes */
+  --separacion: 20px;   /* espacio entre imágenes */
+  --velocidad: 45;      /* píxeles por segundo (el JS calcula la duración) */
+
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  row-gap: 12px;
+  overflow: hidden;
+}
+
+.fila {
+  overflow: hidden;
+  padding: 8px 0; /* espacio para que el zoom del hover no se corte */
+}
+
+.fila-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: desplazar 40s linear infinite;
+}
+
+/* Fila de arriba hacia la derecha, fila de abajo hacia la izquierda */
+.fila-derecha .fila-track {
+  animation-direction: reverse;
+}
+
+@keyframes desplazar {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(var(--ancho-set) * -1)); }
+}
+
+.pieza {
+  flex-shrink: 0;
+  margin-right: var(--separacion);
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  cursor: zoom-in;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.pieza img {
+  display: block;
+  height: var(--alto);
+  width: auto;
+}
+
+.pieza:hover,
+.pieza:focus-visible {
+  transform: scale(1.03);
+  border-color: var(--rosa);
+}
+
+.pieza:focus-visible {
+  outline: 2px solid var(--rosa);
+  outline-offset: 4px;
+}
+
+/* Pausa: al pasar el cursor, al enfocar con teclado, al tocar o con el lightbox abierto */
+#arte-visual:focus-within .fila-track,
+#arte-visual.pausado .fila-track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  #arte-visual:hover .fila-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Quien tiene el movimiento reducido: sin animación, se desliza con el dedo */
+@media (prefers-reduced-motion: reduce) {
+  .fila {
+    overflow-x: auto;
+    padding-inline: 20px;
+  }
+  .fila-track {
+    animation: none;
+  }
+  .clon {
+    display: none;
+  }
+}
+
+
+/* ===== LIGHTBOX ===== */
+html:has(#lightbox[open]) {
+  overflow: hidden;
+}
+
+#lightbox {
+  /* Centrado: el navegador centra el <dialog> con margin: auto,
+     pero un reset global (* { margin: 0 }) lo anula, por eso lo repetimos aquí */
+  position: fixed;
+  inset: 0;
+  margin: auto;
+
+  width: min(1100px, 94vw);
+  height: fit-content;
+  max-height: 90vh;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 30px;
+  background: rgba(20, 8, 13, 0.97);
+  color: #f8fafc;
+  overflow: hidden;
+}
+
+#lightbox[open] {
+  animation: aparecer 0.25s ease;
+}
+
+#lightbox::backdrop {
+  background: rgba(5, 1, 3, 0.8);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.lb-contenido {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  max-height: 90vh;
+}
+
+.lb-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 32px 64px;
+  background: rgba(0, 0, 0, 0.25);
+  touch-action: pan-y;
+}
+
+#lb-imagen {
+  max-width: 100%;
+  max-height: 78vh;
+  border-radius: 16px;
+  object-fit: contain;
+}
+
+.lb-flecha,
+.lb-cerrar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #f8fafc;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.lb-flecha:hover,
+.lb-flecha:focus-visible,
+.lb-cerrar:hover,
+.lb-cerrar:focus-visible {
+  background: rgba(221, 122, 140, 0.15);
+  border-color: var(--rosa);
+}
+
+.lb-flecha {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lb-prev { left: 12px; }
+.lb-next { right: 12px; }
+
+.lb-cerrar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+}
+
+.lb-ficha {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 56px 40px 40px;
+  overflow-y: auto;
+  font-family: Montserrat;
+}
+
+.lb-ficha h3 {
+  text-transform: uppercase;
+  font-size: 1.4em;
+  color: #f8fafc;
+}
+
+.lb-ficha dl {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 8px 0 0;
+}
+
+.lb-ficha dt {
+  font-size: 0.75em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--rosa);
+  margin-bottom: 4px;
+}
+
+.lb-ficha dd {
+  margin: 0;
+  color: #d4d4d8;
+  font-size: 1em;
+  line-height: 1.5;
+}
+
+.lb-contador {
+  margin-top: auto;
+  font-size: 0.85em;
+  letter-spacing: 1px;
+  color: #a1a1aa;
+}
+
+
+/* ===== MÓVIL ===== */
+@media (max-width: 768px) {
+  .proyectos-contenido {
+    padding: 0 20px;
+  }
+
+  #arte-visual {
+    --alto: 160px;
+    --separacion: 14px;
+    --velocidad: 30; /* más lento */
+  }
+
+  .pieza {
+    border-radius: 18px;
+  }
+
+  #lightbox {
+    width: 94vw;
+    border-radius: 24px;
+  }
+
+  .lb-contenido {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  .lb-media {
+    padding: 56px 16px 16px;
+  }
+
+  #lb-imagen {
+    max-height: 50vh;
+  }
+
+  .lb-flecha {
+    width: 40px;
+    height: 40px;
+  }
+
+  .lb-prev { left: 8px; }
+  .lb-next { right: 8px; }
+
+  .lb-ficha {
+    padding: 24px 24px 32px;
+    overflow-y: visible;
+  }
 }
 
 /*CONTACTO*/
@@ -1519,6 +1820,7 @@ footer {
   font-size: 0.9em;
   font-weight: 300;
   width: 300px;
+  padding: 6px;
 }
 
 .newsletter input::placeholder {
@@ -1941,9 +2243,13 @@ header {
   }
 
   /* Proyectos */
-  #proyectos {
-    padding: 50px 120px;
-  }
+ #proyectos {
+  padding: 50px 0;
+}
+
+.proyectos-contenido {
+  padding: 0 120px;
+}
 
   /* Contacto */
   #contacto {
@@ -2105,8 +2411,12 @@ header {
 
   /* ── PROYECTOS ── */
   #proyectos {
-    padding: 50px 100px;
-  }
+  padding: 50px 0;
+}
+
+.proyectos-contenido {
+  padding: 0 100px;
+}
 
   .card-proyecto {
     height: auto;
@@ -2587,9 +2897,13 @@ header .btn-contacto { display: none; }
 
 
   /* Proyectos */
-  #proyectos {
-    padding: 50px 80px;
-  }
+ #proyectos {
+  padding: 50px 0;
+}
+
+.proyectos-contenido {
+  padding: 0 80px;
+}
 
   .card-proyecto {
     flex-direction: column !important;
@@ -2607,6 +2921,50 @@ header .btn-contacto { display: none; }
     padding: 24px 28px 28px;
   }
 
+  .proyectos-contenido {
+    padding: 0 20px;
+  }
+
+ #arte-visual {
+  --alto: 240px;
+  --separacion: 14px;
+  --velocidad: 30;
+}
+
+  .pieza {
+    border-radius: 18px;
+  }
+
+  #lightbox {
+    width: 94vw;
+    border-radius: 24px;
+  }
+
+  .lb-contenido {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  .lb-media {
+    padding: 56px 16px 16px;
+  }
+
+  #lb-imagen {
+    max-height: 50vh;
+  }
+
+  .lb-flecha {
+    width: 40px;
+    height: 40px;
+  }
+
+  .lb-prev { left: 8px; }
+  .lb-next { right: 8px; }
+
+  .lb-ficha {
+    padding: 24px 24px 32px;
+    overflow-y: visible;
+  }
   /* Contacto */
   #contacto {
     grid-template-columns: 1fr;

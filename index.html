@@ -428,60 +428,229 @@
 </section>
 <!-- TERMINA QUE HAGO-->
 
-<!-- EMPIEZA PROYECTOS-->
+<!-- EMPIEZA PROYECTOS -->
 <section id="proyectos">
-  <div class="titulos">
-    <span class="label">Proyectos</span>
-    <h2>Mis últimos proyectos</h2>
+
+  <!-- CASOS DE ESTUDIO -->
+  <div class="proyectos-contenido">
+    <div class="titulos">
+      <span class="label">Casos de estudio</span>
+      <h2>Mis últimos proyectos</h2>
+    </div>
+
+    <div id="container-proyectos">
+
+      <div class="card-proyecto">
+        <img class="proyecto-imagen" src="imagenes/proyecto1.png"
+             alt="Pantallas de la app Haru con su mascota interactiva"
+             width="500" height="400" loading="lazy">
+        <div class="proyecto-body">
+          <h3>Haru App</h3>
+          <p>App de bienestar emocional con mascota interactiva. Diseño UX/UI en Figma.</p>
+          <a class="btn" href="caso-haru/index.html" aria-label="Ver caso Haru App">
+            Ver caso
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="card-proyecto">
+        <img class="proyecto-imagen" src="imagenes/proyecto2.png"
+             alt="Nueva identidad visual de Catalof: logotipo y paleta de colores"
+             width="500" height="400" loading="lazy">
+        <div class="proyecto-body">
+          <h3>Catalof – Rebranding</h3>
+          <p>Nueva identidad visual, más cálida y memorable.</p>
+          <a class="btn" href="caso-catalof/index.html" aria-label="Ver caso Catalof Rebranding">
+            Ver caso
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="card-proyecto">
+        <img class="proyecto-imagen" src="imagenes/proyecto3.png"
+             alt="Portafolio web minimalista del fotógrafo Julien con sus fotografías como protagonistas"
+             width="500" height="400" loading="lazy">
+        <div class="proyecto-body">
+          <h3>Portafolio web - Julien</h3>
+          <p>Página web para un fotógrafo, con diseño minimalista donde sus fotos son protagonistas.</p>
+          <a class="btn" href="caso-julien/index.html" aria-label="Ver caso Portafolio web de Julien">
+            Ver caso
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
   </div>
-  <div id="container-proyectos">
-    <div class="card-proyecto">
-      <img class="proyecto-imagen" src="imagenes/proyecto1.png" alt="">
-      <div class="proyecto-body">
-        <h3>Haru App</h3>
-        <p>App de bienestar emocional con mascota interactiva. Diseño UX/UI en Figma.</p>
-        <a href="caso-haru/index.html">
-          <button>Ver caso 
-            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-        </a>
+
+  <!-- ARTE VISUAL -->
+  <div class="proyectos-contenido">
+    <div class="titulos">
+      <span class="label">Arte visual</span>
+      <h2>Diseño gráfico</h2>
+    </div>
+  </div>
+
+  <!-- Las 4 primeras piezas van en la fila de arriba y las 4 últimas en la de abajo.
+       El orden del HTML es también el orden de las flechas del lightbox.
+       Las copias para el bucle infinito las crea el JS, aquí solo van las 8 originales. -->
+  <div id="arte-visual" aria-label="Galería de diseño gráfico">
+
+    <div class="fila fila-derecha">
+      <div class="fila-track">
+
+        <button class="pieza" type="button"
+                data-tipo="Post para redes sociales"
+                data-titulo="Título de la pieza 1"
+                data-cliente="Proyecto personal"
+                data-objetivo="Describe en una frase qué buscabas lograr con esta pieza."
+                data-herramientas="Photoshop, Illustrator"
+                aria-label="Ampliar: Título de la pieza 1">
+          <img src="imagenes/arte1.jpg" alt="Describe lo que se ve en la pieza 1" height="280">
+        </button>
+
+        <button class="pieza" type="button"
+                data-tipo="Logo 3D"
+                data-titulo="Título de la pieza 2"
+                data-cliente="Proyecto personal"
+                data-objetivo="Describe en una frase qué buscabas lograr con esta pieza."
+                data-herramientas="Blender, Photoshop"
+                aria-label="Ampliar: Título de la pieza 2">
+          <img src="imagenes/arte2.png" alt="Describe lo que se ve en la pieza 2" height="280">
+        </button>
+
+        <button class="pieza" type="button"
+                data-tipo="Logo con personaje"
+                data-titulo="Título de la pieza 3"
+                data-cliente="Proyecto personal"
+                data-objetivo="Describe en una frase qué buscabas lograr con esta pieza."
+                data-herramientas="Illustrator"
+                aria-label="Ampliar: Título de la pieza 3">
+          <img src="imagenes/arte3.png" alt="Describe lo que se ve en la pieza 3" height="280">
+        </button>
+
+        <button class="pieza" type="button"
+                data-tipo="Tarjeta de presentación"
+                data-titulo="Título de la pieza 4"
+                data-cliente="Proyecto personal"
+                data-objetivo="Describe en una frase qué buscabas lograr con esta pieza."
+                data-herramientas="Illustrator, Photoshop"
+                aria-label="Ampliar: Título de la pieza 4">
+          <img src="imagenes/arte4.png" alt="Describe lo que se ve en la pieza 4" height="280">
+        </button>
+
       </div>
     </div>
-    <div class="card-proyecto">
-      <img class="proyecto-imagen" src="imagenes/proyecto2.png" alt="">
-      <div class="proyecto-body">
-        <h3>Catalof – Rebranding</h3>
-        <p>Nueva identidad visual, más cálida y memorable.</p>
-        <a href="caso-catalof/index.html">
-          <button>Ver caso 
-            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-        </a>
-      </div>
-    </div>
-	
-	<div class="card-proyecto">
-      <img class="proyecto-imagen" src="imagenes/proyecto3.png" alt="">
-      <div class="proyecto-body">
-        <h3>Portafolio web - Julien</h3>
-        <p>Página web para un fotógrafo, con diseño minimalista donde sus fotos son protagonistas.</p>
-        <a href="caso-julien/index.html">
-          <button>Ver caso 
-            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-        </a>
+
+    <div class="fila fila-izquierda">
+      <div class="fila-track">
+
+        <button class="pieza" type="button"
+                data-tipo="Post para redes sociales"
+                data-titulo="Título de la pieza 5"
+                data-cliente="Proyecto personal"
+                data-objetivo="Describe en una frase qué buscabas lograr con esta pieza."
+                data-herramientas="Photoshop, Illustrator"
+                aria-label="Ampliar: Título de la pieza 5">
+          <img src="imagenes/arte5.png" alt="Describe lo que se ve en la pieza 5" height="280">
+        </button>
+
+        <button class="pieza" type="button"
+                data-tipo="Logo 3D"
+                data-titulo="Título de la pieza 6"
+                data-cliente="Proyecto personal"
+                data-objetivo="Describe en una frase qué buscabas lograr con esta pieza."
+                data-herramientas="Blender, Photoshop"
+                aria-label="Ampliar: Título de la pieza 6">
+          <img src="imagenes/arte6.png" alt="Describe lo que se ve en la pieza 6" height="280">
+        </button>
+
+        <button class="pieza" type="button"
+                data-tipo="Logo con personaje"
+                data-titulo="Título de la pieza 7"
+                data-cliente="Proyecto personal"
+                data-objetivo="Describe en una frase qué buscabas lograr con esta pieza."
+                data-herramientas="Illustrator"
+                aria-label="Ampliar: Título de la pieza 7">
+          <img src="imagenes/arte7.png" alt="Describe lo que se ve en la pieza 7" height="280">
+        </button>
+
+        <button class="pieza" type="button"
+                data-tipo="Post para redes sociales"
+                data-titulo="Título de la pieza 8"
+                data-cliente="Proyecto personal"
+                data-objetivo="Describe en una frase qué buscabas lograr con esta pieza."
+                data-herramientas="Photoshop, Illustrator"
+                aria-label="Ampliar: Título de la pieza 8">
+          <img src="imagenes/arte8.png" alt="Describe lo que se ve en la pieza 8" height="280">
+        </button>
+
       </div>
     </div>
 
   </div>
 </section>
 <!-- TERMINA PROYECTOS -->
+
+<!-- LIGHTBOX (va justo después de la sección, antes de cerrar el body) -->
+<dialog id="lightbox" aria-labelledby="lb-titulo">
+  <div class="lb-contenido">
+
+    <button class="lb-cerrar" type="button" aria-label="Cerrar">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <div class="lb-media">
+      <button class="lb-flecha lb-prev" type="button" aria-label="Pieza anterior">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <img id="lb-imagen" src="" alt="">
+
+      <button class="lb-flecha lb-next" type="button" aria-label="Pieza siguiente">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M8 4L14 10L8 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="lb-ficha">
+      <span class="label" id="lb-tipo"></span>
+      <h3 id="lb-titulo"></h3>
+
+      <dl>
+        <div>
+          <dt>Cliente</dt>
+          <dd id="lb-cliente"></dd>
+        </div>
+        <div>
+          <dt>Objetivo</dt>
+          <dd id="lb-objetivo"></dd>
+        </div>
+        <div>
+          <dt>Herramientas</dt>
+          <dd id="lb-herramientas"></dd>
+        </div>
+      </dl>
+
+      <p class="lb-contador" aria-live="polite"><span id="lb-actual"></span> / <span id="lb-total"></span></p>
+    </div>
+
+  </div>
+</dialog>
+
 
 
 <!-- EMPIEZA CONTACTO -->

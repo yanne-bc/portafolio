@@ -259,3 +259,156 @@ function cambiarTab(tab, event) {
   event.target.classList.add('activo');
 }
 
+// ARTE VISUAL: carrusel infinito (2 filas) + lightbox con flechas
+(() => {
+  const seccion = document.getElementById('arte-visual');
+  if (!seccion) return;
+
+  const tracks = seccion.querySelectorAll('.fila-track');
+  const originales = [...seccion.querySelectorAll('.pieza')]; // las 8 piezas, en orden
+  const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Cada pieza guarda su número; las copias del bucle heredan el mismo
+  originales.forEach((pieza, i) => (pieza.dataset.index = i));
+
+
+  /* ---------- CARRUSEL INFINITO ---------- */
+  function construirCarrusel() {
+    const velocidad = parseFloat(getComputedStyle(seccion).getPropertyValue('--velocidad')) || 40;
+
+    tracks.forEach(track => {
+      // Limpiar copias anteriores (por si cambia el tamaño de la ventana)
+      track.querySelectorAll('.clon').forEach(clon => clon.remove());
+      track.style.removeProperty('--ancho-set');
+      track.style.removeProperty('animation-duration');
+      if (sinMovimiento.matches) return;
+
+      const piezas = [...track.children];
+      const anchoSet = track.offsetWidth; // ancho de las 4 piezas originales
+      if (!anchoSet) return;
+
+      // Copias necesarias para que nunca queden huecos en pantallas anchas
+      const copias = Math.ceil(window.innerWidth / anchoSet) + 1;
+      for (let c = 1; c < copias; c++) {
+        piezas.forEach(pieza => {
+          const clon = pieza.cloneNode(true);
+          clon.classList.add('clon');
+          clon.setAttribute('aria-hidden', 'true');
+          clon.tabIndex = -1;
+          clon.querySelector('img').alt = '';
+          track.appendChild(clon);
+        });
+      }
+
+      track.style.setProperty('--ancho-set', anchoSet + 'px');
+      track.style.animationDuration = anchoSet / velocidad + 's'; // velocidad constante
+    });
+  }
+
+  // Esperar a que carguen las imágenes para medir bien los anchos
+  window.addEventListener('load', construirCarrusel);
+
+  let temporizador;
+  window.addEventListener('resize', () => {
+    clearTimeout(temporizador);
+    temporizador = setTimeout(construirCarrusel, 200);
+  });
+
+
+  /* ---------- PAUSA AL TOCAR (móvil) ---------- */
+  const lightbox = document.getElementById('lightbox');
+
+  seccion.addEventListener('touchstart', () => seccion.classList.add('pausado'), { passive: true });
+  ['touchend', 'touchcancel'].forEach(evento => {
+    seccion.addEventListener(evento, () => {
+      setTimeout(() => {
+        if (!lightbox.open) seccion.classList.remove('pausado');
+      }, 600);
+    }, { passive: true });
+  });
+
+
+  /* ---------- LIGHTBOX ---------- */
+  const el = {
+    imagen: document.getElementById('lb-imagen'),
+    tipo: document.getElementById('lb-tipo'),
+    titulo: document.getElementById('lb-titulo'),
+    cliente: document.getElementById('lb-cliente'),
+    objetivo: document.getElementById('lb-objetivo'),
+    herramientas: document.getElementById('lb-herramientas'),
+    actual: document.getElementById('lb-actual'),
+    total: document.getElementById('lb-total')
+  };
+
+  let indice = 0;
+
+  function mostrar(i) {
+    const total = originales.length;
+    indice = (i + total) % total; // al llegar al final, vuelve al principio
+
+    const pieza = originales[indice];
+    const miniatura = pieza.querySelector('img');
+
+    // Si algún día quieres una versión más grande: data-grande="imagenes/arte1-grande.webp"
+    el.imagen.src = pieza.dataset.grande || miniatura.src;
+    el.imagen.alt = miniatura.alt;
+    el.tipo.textContent = pieza.dataset.tipo;
+    el.titulo.textContent = pieza.dataset.titulo;
+    el.cliente.textContent = pieza.dataset.cliente;
+    el.objetivo.textContent = pieza.dataset.objetivo;
+    el.herramientas.textContent = pieza.dataset.herramientas;
+    el.actual.textContent = indice + 1;
+    el.total.textContent = total;
+
+    // Precargar la anterior y la siguiente para que el cambio sea instantáneo
+    [indice - 1, indice + 1].forEach(n => {
+      const vecina = originales[(n + total) % total];
+      new Image().src = vecina.dataset.grande || vecina.querySelector('img').src;
+    });
+  }
+
+  function abrir(i) {
+    mostrar(i);
+    seccion.classList.add('pausado');
+    lightbox.showModal();
+  }
+
+  // Un solo listener para todas las piezas (originales y copias)
+  seccion.addEventListener('click', e => {
+    const pieza = e.target.closest('.pieza');
+    if (pieza) abrir(Number(pieza.dataset.index));
+  });
+
+  lightbox.addEventListener('close', () => seccion.classList.remove('pausado'));
+
+  lightbox.querySelector('.lb-cerrar').addEventListener('click', () => lightbox.close());
+  lightbox.querySelector('.lb-prev').addEventListener('click', () => mostrar(indice - 1));
+  lightbox.querySelector('.lb-next').addEventListener('click', () => mostrar(indice + 1));
+
+  // Clic fuera del contenido (en el fondo oscuro) cierra
+  lightbox.addEventListener('click', e => {
+    if (e.target === lightbox) lightbox.close();
+  });
+
+  // Teclado: ← → para navegar (Esc ya cierra el <dialog> por defecto)
+  lightbox.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') mostrar(indice - 1);
+    if (e.key === 'ArrowRight') mostrar(indice + 1);
+  });
+
+  // Deslizar con el dedo sobre la imagen
+  const media = lightbox.querySelector('.lb-media');
+  let inicioX = 0;
+
+  media.addEventListener('touchstart', e => {
+    inicioX = e.changedTouches[0].clientX;
+  }, { passive: true });
+
+  media.addEventListener('touchend', e => {
+    const diferencia = e.changedTouches[0].clientX - inicioX;
+    if (Math.abs(diferencia) > 50) {
+      mostrar(diferencia > 0 ? indice - 1 : indice + 1);
+    }
+  }, { passive: true });
+})();
+

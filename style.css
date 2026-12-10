@@ -1372,6 +1372,15 @@ html:has(#lightbox[open]) {
   color: #a1a1aa;
 }
 
+.lb-contenido:focus {
+  outline: none;
+}
+
+.lb-cerrar,
+.lb-flecha {
+  -webkit-tap-highlight-color: transparent;
+}
+
 /*CONTACTO*/
 
 /* ── SECTION ──────────────────────────────── */
@@ -2864,7 +2873,7 @@ header .btn-contacto { display: none; }
     row-gap: 40px;
   }
 
-  /* Imagen arriba, texto abajo (sin !important) */
+
   .card-proyecto,
   .card-proyecto:nth-child(2) {
     flex-direction: column;
@@ -2920,9 +2929,20 @@ header .btn-contacto { display: none; }
   .lb-next { right: 8px; }
 
   .lb-ficha {
-    padding: 24px 24px 32px;
+    padding: 24px 24px 56px;
     overflow-y: visible;
   }
+
+  #lightbox::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 48px;
+  background: linear-gradient(to top, rgba(20, 8, 13, 0.97), rgba(20, 8, 13, 0));
+  pointer-events: none;
+}
   /* Contacto */
   #contacto {
     grid-template-columns: 1fr;
@@ -3173,6 +3193,12 @@ h1 {
   .proyecto-body p {
     font-size: 1em;
   }
+
+  .lb-media {
+  padding: 56px 56px 16px;
+}
+
+
 
   /* Contacto */
   #contacto {padding: 30px;}

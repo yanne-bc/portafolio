@@ -301,7 +301,7 @@ function cambiarTab(tab, event) {
       }
 
       track.style.setProperty('--ancho-set', anchoSet + 'px');
-      track.style.animationDuration = anchoSet / velocidad + 's'; // velocidad constante
+
     });
   }
 
@@ -313,6 +313,68 @@ function cambiarTab(tab, event) {
     clearTimeout(temporizador);
     temporizador = setTimeout(construirCarrusel, 200);
   });
+
+  /* ---------- AUTO-SCROLL + DESLIZAR CON EL DEDO ---------- */
+const filas = [...document.querySelectorAll('.fila')].map(el => ({
+  el,
+  track: el.querySelector('.fila-track'),
+  dir: el.classList.contains('fila-derecha') ? -1 : 1, // derecha = scrollLeft baja
+  pos: 0
+}));
+
+let ultimaInteraccion = 0;
+const ESPERA = 2000; // ms sin tocar antes de que vuelva a moverse solo
+const marcarInteraccion = () => { ultimaInteraccion = performance.now(); };
+
+filas.forEach(f => {
+  ['touchstart', 'touchmove', 'touchend', 'wheel', 'pointerdown']
+    .forEach(ev => f.el.addEventListener(ev, marcarInteraccion, { passive: true }));
+
+  // Si la persona desliza, sincronizamos y mantenemos el bucle infinito
+  f.el.addEventListener('scroll', () => {
+    const ancho = parseFloat(f.track.style.getPropertyValue('--ancho-set'));
+    if (!ancho) return;
+    if (f.el.scrollLeft >= ancho) f.el.scrollLeft -= ancho;
+    else if (f.el.scrollLeft <= 0) f.el.scrollLeft += ancho;
+    f.pos = f.el.scrollLeft;
+  }, { passive: true });
+});
+
+function posicionInicial() {
+  filas.forEach(f => {
+    const ancho = parseFloat(f.track.style.getPropertyValue('--ancho-set')) || 0;
+    f.pos = f.dir === -1 ? ancho : 0;
+    f.el.scrollLeft = f.pos;
+  });
+}
+window.addEventListener('load', posicionInicial);
+window.addEventListener('resize', () => setTimeout(posicionInicial, 300));
+
+let ultimo = performance.now();
+function paso(ahora) {
+  const dt = (ahora - ultimo) / 1000;
+  ultimo = ahora;
+
+  const velocidad = parseFloat(getComputedStyle(seccion).getPropertyValue('--velocidad')) || 40;
+  const hayHover = matchMedia('(hover: hover)').matches && seccion.matches(':hover');
+  const pausado = sinMovimiento.matches
+    || seccion.classList.contains('pausado')   // lightbox abierto
+    || hayHover                                // cursor encima (escritorio)
+    || ahora - ultimaInteraccion < ESPERA;     // dedo / rueda recientes
+
+  if (!pausado) {
+    filas.forEach(f => {
+      const ancho = parseFloat(f.track.style.getPropertyValue('--ancho-set'));
+      if (!ancho) return;
+      f.pos += f.dir * velocidad * dt;
+      if (f.pos >= ancho) f.pos -= ancho;
+      else if (f.pos <= 0) f.pos += ancho;
+      f.el.scrollLeft = f.pos;
+    });
+  }
+  requestAnimationFrame(paso);
+}
+requestAnimationFrame(paso);
 
 
   /* ---------- PAUSA AL TOCAR (móvil) ---------- */

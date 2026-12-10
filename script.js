@@ -329,13 +329,14 @@ function cambiarTab(tab, event) {
 
 
   /* ---------- LIGHTBOX ---------- */
-  const el = {
+const el = {
     imagen: document.getElementById('lb-imagen'),
     tipo: document.getElementById('lb-tipo'),
     titulo: document.getElementById('lb-titulo'),
-    cliente: document.getElementById('lb-cliente'),
     objetivo: document.getElementById('lb-objetivo'),
+    anio: document.getElementById('lb-anio'),
     herramientas: document.getElementById('lb-herramientas'),
+    colaboracion: document.getElementById('lb-colaboracion'),
     actual: document.getElementById('lb-actual'),
     total: document.getElementById('lb-total')
   };
@@ -354,9 +355,11 @@ function cambiarTab(tab, event) {
     el.imagen.alt = miniatura.alt;
     el.tipo.textContent = pieza.dataset.tipo;
     el.titulo.textContent = pieza.dataset.titulo;
-    el.cliente.textContent = pieza.dataset.cliente;
     el.objetivo.textContent = pieza.dataset.objetivo;
+    el.anio.textContent = pieza.dataset.anio;
     el.herramientas.textContent = pieza.dataset.herramientas;
+        el.colaboracion.textContent = pieza.dataset.colaboracion || '';
+    el.colaboracion.parentElement.hidden = !pieza.dataset.colaboracion;
     el.actual.textContent = indice + 1;
     el.total.textContent = total;
 

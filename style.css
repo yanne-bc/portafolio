@@ -1051,12 +1051,12 @@ h1 {
 }
 
 
-/* ===== CASOS DE ESTUDIO: 3 cards en una fila (escritorio) ===== */
+/* ===== CASOS DE ESTUDIO ===== */
 #container-proyectos {
   width: 100%;
   display: flex;
   flex-direction: row;
-  align-items: stretch;   /* las 3 cards con la misma altura */
+  align-items: stretch;  
   column-gap: 30px;
   position: relative;
   z-index: 1;
@@ -1073,7 +1073,7 @@ h1 {
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
   display: flex;
-  flex-direction: column; /* imagen arriba, texto abajo */
+  flex-direction: column; 
   overflow: hidden;
 }
 
@@ -1122,7 +1122,7 @@ h1 {
   text-transform: uppercase;
   text-decoration: none;
   letter-spacing: 1.5px;
-  margin-top: auto; /* el botón siempre abajo */
+  margin-top: auto; 
   background: transparent;
   border: 1px solid rgba(221, 122, 140, 0.4);
   color: var(--rosa);
@@ -1135,11 +1135,6 @@ h1 {
   border-color: var(--rosa);
   transform: translateY(-2px);
 }
-
-@media (max-width: 1099px) {
-  
-}
-
 
 /* ===== ARTE VISUAL: carrusel doble ===== */
 #arte-visual {
@@ -1157,7 +1152,7 @@ h1 {
 
 .fila {
   overflow: hidden;
-  padding: 8px 0; /* espacio para que el zoom del hover no se corte */
+  padding: 8px 0; 
 }
 
 .fila-track {
@@ -1192,9 +1187,9 @@ h1 {
 .pieza img {
   display: block;
   height: var(--alto);
-  aspect-ratio: 4 / 5;   /* todas con el mismo ancho */
+  aspect-ratio: 4 / 5;   
   width: auto;
-  object-fit: cover;     /* recorta lo que sobre, sin deformar */
+  object-fit: cover;    
 }
 
 .pieza:hover,
@@ -1241,12 +1236,9 @@ html:has(#lightbox[open]) {
 }
 
 #lightbox {
-  /* Centrado: el navegador centra el <dialog> con margin: auto,
-     pero un reset global (* { margin: 0 }) lo anula, por eso lo repetimos aquí */
   position: fixed;
   inset: 0;
   margin: auto;
-
   width: min(1100px, 94vw);
   height: fit-content;
   max-height: 90vh;
@@ -3153,7 +3145,7 @@ h1 {
 
    /* Proyectos */
   #proyectos {
-    padding: 40px 0;         /* antes: 40px en los 4 lados, que le quitaba el ancho completo al carrusel */
+    padding: 40px 0;         
   }
 
   .proyectos-contenido {

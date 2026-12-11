@@ -2931,8 +2931,13 @@ header .btn-contacto { display: none; }
   left: 0;
   right: 0;
   bottom: 0;
-  height: 48px;
-  background: linear-gradient(to top, rgba(20, 8, 13, 0.97), rgba(20, 8, 13, 0));
+  height: 140px;
+  background: linear-gradient(
+  to top,
+  rgba(20, 8, 13, 1) 0%,
+  rgba(20, 8, 13, 0.7) 40%,
+  rgba(20, 8, 13, 0) 90%
+);
   pointer-events: none;
 }
   /* Contacto */

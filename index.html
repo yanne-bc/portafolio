@@ -64,9 +64,9 @@
 				<nav>
 					<ul class="nav-list">
 						<li><a href="#sobre-mi">Sobre mí</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
 						<li><a href="#experiencia">Experiencia</a></li>
 						<li><a href="#que-hago">Qué hago</a></li>
-						<li><a href="#proyectos">Proyectos</a></li>
 						<li class="nav-contacto-movil"><a href="#contacto" class="btn-contacto">Contáctame</a></li>
 					</ul>
 				</nav>
@@ -174,16 +174,16 @@
 </section>
 <!-- TERMINA SOBRE MI -->
 
-
 <!-- EMPIEZA PROYECTOS -->
-<section id="proyectos">
+<section id="proyectos" aria-labelledby="proyectos-titulo">
+  <div class="titulos">
+    <span class="label">Desarrollo web y Branding</span>
+    <h2 id="proyectos-titulo">Mis últimos proyectos</h2>
+  </div>
 
   <!-- CASOS DE ESTUDIO -->
-  <div class="proyectos-contenido">
-    <div class="titulos">
-      <span class="label">Desarrollo web y branding</span>
-      <h2>Casos de estudio</h2>
-    </div>
+  <section class="subseccion" aria-labelledby="casos-titulo">
+    <h3 id="casos-titulo">Casos de estudio</h3>
 
     <div id="container-proyectos">
 
@@ -192,7 +192,7 @@
              alt="Pantallas de la app Haru con su mascota interactiva"
              width="500" height="400" loading="lazy">
         <div class="proyecto-body">
-          <h3>Haru App</h3>
+          <h4>Haru App</h4>
           <p>App de bienestar emocional con mascota interactiva. Diseño UX/UI en Figma.</p>
           <a class="btn" href="caso-haru/index.html" aria-label="Ver caso Haru App">
             Ver caso
@@ -208,7 +208,7 @@
              alt="Nueva identidad visual de Catalof: logotipo y paleta de colores"
              width="500" height="400" loading="lazy">
         <div class="proyecto-body">
-          <h3>Catalof – Rebranding</h3>
+          <h4>Catalof – Rebranding</h4>
           <p>Nueva identidad visual, más cálida y memorable.</p>
           <a class="btn" href="caso-catalof/index.html" aria-label="Ver caso Catalof Rebranding">
             Ver caso
@@ -224,7 +224,7 @@
              alt="Portafolio web minimalista del fotógrafo Julien con sus fotografías como protagonistas"
              width="500" height="400" loading="lazy">
         <div class="proyecto-body">
-          <h3>Portafolio web - Julien</h3>
+          <h4>Portafolio web - Julien</h4>
           <p>Página web para un fotógrafo, con diseño minimalista donde sus fotos son protagonistas.</p>
           <a class="btn" href="caso-julien/index.html" aria-label="Ver caso Portafolio web de Julien">
             Ver caso
@@ -236,115 +236,111 @@
       </article>
 
     </div>
-  </div>
+  </section>
 
-  <!-- ARTE VISUAL -->
-  <div class="proyectos-contenido">
-    <div class="titulos">
-      <span class="label">Arte visual</span>
-      <h2>Diseño gráfico</h2>
-    </div>
-  </div>
+  <!-- DISEÑO GRÁFICO -->
+  <section class="subseccion subseccion-ancha" aria-labelledby="diseno-titulo">
+    <h3 id="diseno-titulo">Diseño gráfico</h3>
 
-  <div id="arte-visual" aria-label="Galería de diseño gráfico">
+    <div id="arte-visual" aria-label="Galería de diseño gráfico">
 
-    <div class="fila fila-derecha">
-      <div class="fila-track">
+      <div class="fila fila-derecha">
+        <div class="fila-track">
 
-        <button class="pieza" type="button"
-                data-tipo="Rediseño de Ícono"
-                data-titulo="ZULK SESSIONS"
-                data-cliente="Proyecto personal"
-                data-objetivo="Modernizar el símbolo de Zulk Sessions dotándolo de volumen, textura y mayor impacto visual para destacar en entornos digitales y audiencias urbanas."
-                data-anio="2026"
-                data-herramientas="Illustrator • Blender 3D"
-                aria-label="Ampliar: Ìcono 3D Zulk sessions 1">
-          <img src="imagenes/arte1.jpg" alt="Ícono metálico 3D con matices celeste" height="280">
-        </button>
+          <button class="pieza" type="button"
+                  data-tipo="Rediseño de ícono"
+                  data-titulo="ZULK SESSIONS"
+                  data-cliente="Proyecto personal"
+                  data-objetivo="Modernizar el símbolo de Zulk Sessions dotándolo de volumen, textura y mayor impacto visual para destacar en entornos digitales y audiencias urbanas."
+                  data-anio="2026"
+                  data-herramientas="Illustrator • Blender 3D"
+                  aria-label="Ampliar: Ícono 3D Zulk Sessions">
+            <img src="imagenes/arte1.jpg" alt="Ícono metálico 3D con matices celeste" height="280">
+          </button>
 
-        <button class="pieza" type="button"
-                data-tipo="POST INAGURACIÓN 1"
-                data-titulo="ZULK TATTOO STUDIOS"
-                data-objetivo="Anunciar la inauguración del estudio con una imagen urbana y llamativa que une el tatuaje con el arte callejero."
-                data-anio="2026"
-                data-herramientas="Photoshop • Procreate"
-                data-colaboracion="Graffiti por un artista"
-                aria-label="Ampliar: POST INAUGURACIÓN 1">
-          <img src="imagenes/arte2.png" alt="Diseño gráfico urbano para inauguración de Zulk Tattoo Studios con grafitis" height="280">
-        </button>
+          <button class="pieza" type="button"
+                  data-tipo="Post de inauguración 1"
+                  data-titulo="ZULK TATTOO STUDIOS"
+                  data-objetivo="Anunciar la inauguración del estudio con una imagen urbana y llamativa que une el tatuaje con el arte callejero."
+                  data-anio="2026"
+                  data-herramientas="Photoshop • Procreate"
+                  data-colaboracion="Graffiti por un artista"
+                  aria-label="Ampliar: Post de inauguración 1">
+            <img src="imagenes/arte2.png" alt="Diseño gráfico urbano para inauguración de Zulk Tattoo Studios con grafitis" height="280">
+          </button>
 
-        <button class="pieza" type="button"
-                data-tipo="POST INAGURACIÓN 2"
-                data-titulo="ZULK TATTOO STUDIOS"
-                data-objetivo="Comunicar la nueva sede del estudio con un edificio en blanco y negro que resalte sobre el color de los graffitis."
-                data-anio="2026"
-                data-herramientas="Photoshop • Procreate"
-                data-colaboracion="Grafiti por un artista"
-                aria-label="Ampliar: POST INAGURACIÓN 2">
-          <img src="imagenes/arte3.png" alt="Composición gráfica en blanco y negro sobre fondo de grafitis para Zulk Tattoo Studios" height="280">
-        </button>
+          <button class="pieza" type="button"
+                  data-tipo="Post de inauguración 2"
+                  data-titulo="ZULK TATTOO STUDIOS"
+                  data-objetivo="Comunicar la nueva sede del estudio con un edificio en blanco y negro que resalte sobre el color de los graffitis."
+                  data-anio="2026"
+                  data-herramientas="Photoshop • Procreate"
+                  data-colaboracion="Graffiti por un artista"
+                  aria-label="Ampliar: Post de inauguración 2">
+            <img src="imagenes/arte3.png" alt="Composición gráfica en blanco y negro sobre fondo de grafitis para Zulk Tattoo Studios" height="280">
+          </button>
 
-        <button class="pieza" type="button"
-                data-tipo="Post branding"
-                data-titulo="GALLETA INAICA"
-                data-objetivo="Comunicar de forma creativa e impactante el sabor único del producto a través de una composición publicitaria surrealista."
-                data-anio="2023"
-                data-herramientas="Photoshop"
-                aria-label="Ampliar: Post Branding">
-          <img src="imagenes/arte4.png" alt="Fotomontaje publicitario de galleta Inaica con estética espacial y frase promocional" height="280">
-        </button>
-	
+          <button class="pieza" type="button"
+                  data-tipo="Post branding"
+                  data-titulo="GALLETA INAICA"
+                  data-objetivo="Comunicar de forma creativa e impactante el sabor único del producto a través de una composición publicitaria surrealista."
+                  data-anio="2023"
+                  data-herramientas="Photoshop"
+                  aria-label="Ampliar: Post branding Galleta Inaica">
+            <img src="imagenes/arte4.png" alt="Fotomontaje publicitario de galleta Inaica con estética espacial y frase promocional" height="280">
+          </button>
 
+        </div>
       </div>
-    </div>
 
-    <div class="fila fila-izquierda">
-      <div class="fila-track">
+      <div class="fila fila-izquierda">
+        <div class="fila-track">
 
-        <button class="pieza" type="button"
-                data-tipo="Logotipo"
-                data-titulo="DJ Brianghel"
-                data-objetivo="Traducir la energía musical del proyecto en un símbolo gráfico audaz y moderno."
-                data-anio="2026"
-                data-herramientas="Illustrator"
-                aria-label="Ampliar: Logotipo DJ Brianghel">
-          <img src="imagenes/arte5.png" alt="Logotipo geométrico de DJ Brianghel con acento verde neón sobre fondo negro" height="280">
-        </button>
+          <button class="pieza" type="button"
+                  data-tipo="Logotipo"
+                  data-titulo="DJ Brianghel"
+                  data-objetivo="Traducir la energía musical del proyecto en un símbolo gráfico audaz y moderno."
+                  data-anio="2026"
+                  data-herramientas="Illustrator"
+                  aria-label="Ampliar: Logotipo DJ Brianghel">
+            <img src="imagenes/arte5.png" alt="Logotipo geométrico de DJ Brianghel con acento verde neón sobre fondo negro" height="280">
+          </button>
 
-        <button class="pieza" type="button"
-                data-tipo="Tarjeta de regalo"
-                data-titulo="CATALOF"
-                data-objetivo="Crear una tarjeta para Catalof que fortalezca el vínculo emocional con el cliente y aporte un detalle especial en cada entrega."
-                data-anio="2025"
-                data-herramientas="Illustrator"
-                aria-label="Ampliar: Tarjeta de presentación Catalof">
-          <img src="imagenes/arte6.png" alt="Tarjeta de regalo de Catalof con ilustraciones rosadas y la frase Mereces cosas bonitas" height="280">
-        </button>
+          <button class="pieza" type="button"
+                  data-tipo="Tarjeta de regalo"
+                  data-titulo="CATALOF"
+                  data-objetivo="Crear una tarjeta para Catalof que fortalezca el vínculo emocional con el cliente y aporte un detalle especial en cada entrega."
+                  data-anio="2025"
+                  data-herramientas="Illustrator"
+                  aria-label="Ampliar: Tarjeta de regalo Catalof">
+            <img src="imagenes/arte6.png" alt="Tarjeta de regalo de Catalof con ilustraciones rosadas y la frase Mereces cosas bonitas" height="280">
+          </button>
 
-        <button class="pieza" type="button"
-                data-tipo="Ilustración digital"
-                data-titulo="PROYECTO PERSONAL"
-                data-objetivo="Explorar la ilustración vectorial y el manejo de color y sombras sobre fondo oscuro en un proyecto personal de curso, logrando una composición de perfil clara y de fuerte impacto visual."
-                data-anio="2018"
-                data-herramientas="Illustrator"
-                aria-label="Ampliar: Ilustración digital Daenerys">
-          <img src="imagenes/arte7.png" alt="Ilustración vectorial de perfil con dragones sobre fondo oscuro" height="280">
-        </button>
+          <button class="pieza" type="button"
+                  data-tipo="Ilustración digital"
+                  data-titulo="PROYECTO PERSONAL"
+                  data-objetivo="Explorar la ilustración vectorial y el manejo de color y sombras sobre fondo oscuro en un proyecto personal de curso, logrando una composición de perfil clara y de fuerte impacto visual."
+                  data-anio="2018"
+                  data-herramientas="Illustrator"
+                  aria-label="Ampliar: Ilustración digital Daenerys">
+            <img src="imagenes/arte7.png" alt="Ilustración vectorial de perfil con dragones sobre fondo oscuro" height="280">
+          </button>
 
-        <button class="pieza" type="button"
-                data-tipo="Poster de poema"
-                data-titulo="PROYECTO PERSONAL"
-                data-objetivo="Dar forma visual a un poema propio mediante una composición de alto contraste sobre fondo oscuro."
-                data-anio="2026"
-                data-herramientas="Photoshop"
-                aria-label="Ampliar: Poster de poema, proyecto personal">
-          <img src="imagenes/arte8.png" alt="Póster editorial oscuro con flor azul ilustrada y tipografía cursiva amarilla" height="280">
-        </button>
+          <button class="pieza" type="button"
+                  data-tipo="Póster de poema"
+                  data-titulo="PROYECTO PERSONAL"
+                  data-objetivo="Dar forma visual a un poema propio mediante una composición de alto contraste sobre fondo oscuro."
+                  data-anio="2026"
+                  data-herramientas="Photoshop"
+                  aria-label="Ampliar: Póster de poema, proyecto personal">
+            <img src="imagenes/arte8.png" alt="Póster editorial oscuro con flor azul ilustrada y tipografía cursiva amarilla" height="280">
+          </button>
 
+        </div>
       </div>
-    </div>
 
-  </div>
+    </div>
+  </section>
 </section>
 <!-- TERMINA PROYECTOS -->
 

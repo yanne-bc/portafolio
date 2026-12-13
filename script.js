@@ -477,3 +477,135 @@ const el = {
   }, { passive: true });
 })();
 
+
+// MURO GRAFFITI
+(() => {
+  const muro = document.querySelector('#muro');
+  if (!muro) return;
+  const lienzo = muro.querySelector('.muro-lienzo');
+  const ctx = lienzo.getContext('2d');
+  const mensaje = muro.querySelector('.muro-mensaje');
+  const activar = muro.querySelector('.muro-activar');
+  const colores = [...muro.querySelectorAll('[data-color]')];
+  const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const leer = nombre => getComputedStyle(muro).getPropertyValue(nombre).trim();
+  let color = leer('--muro-verde');
+  let pintando = false, pos, previa, quieto = 0, gotas = [], cuadro = 0;
+
+  // Animación de entrada al entrar la sección #muro en pantalla
+  if (!sinMovimiento && 'IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          muro.classList.add('muro-visible');
+          obs.disconnect();
+        }
+      });
+    }, { threshold: 0.25 });
+    obs.observe(muro);
+  } else {
+    muro.classList.add('muro-visible');
+  }
+
+  function ajustar() {
+    const copia = document.createElement('canvas');
+    copia.width = lienzo.width;
+    copia.height = lienzo.height;
+    if (copia.width) copia.getContext('2d').drawImage(lienzo, 0, 0);
+    const d = Math.min(devicePixelRatio || 1, 2);
+    lienzo.width = lienzo.clientWidth * d;
+    lienzo.height = lienzo.clientHeight * d;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (copia.width) ctx.drawImage(copia, 0, 0);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+
+  function punto(x, y, r) {
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function spray(x, y, cantidad) {
+    ctx.fillStyle = color;
+    for (let i = 0; i < cantidad; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = Math.random() * 10;
+      punto(x + Math.cos(a) * r, y + Math.sin(a) * r, Math.random() * 1.3 + .3);
+    }
+  }
+
+  function animar() {
+    if (pintando) {
+      const dist = Math.hypot(pos.x - previa.x, pos.y - previa.y);
+      const tramos = Math.max(1, Math.ceil(dist / 6));
+      for (let i = 1; i <= tramos; i++) {
+        spray(previa.x + (pos.x - previa.x) * i / tramos,
+              previa.y + (pos.y - previa.y) * i / tramos,
+              Math.max(8, Math.round(45 / tramos)));
+      }
+      // goteo: si se queda quieto, la pintura chorrea
+      quieto = dist < 2 ? quieto + 1 : 0;
+      if (quieto > 35 && !sinMovimiento) {
+        gotas.push({ x: pos.x + Math.random() * 16 - 8, y: pos.y + 6, resta: 25 + Math.random() * 60, color });
+        quieto = 0;
+      }
+      previa = pos;
+    }
+    gotas.forEach(g => {
+      ctx.fillStyle = g.color;
+      punto(g.x, g.y, g.resta > 1 ? 1.8 : 3);
+      g.y += 1;
+      g.resta -= 1;
+    });
+    gotas = gotas.filter(g => g.resta > 0);
+    cuadro = pintando || gotas.length ? requestAnimationFrame(animar) : 0;
+  }
+
+  const donde = e => {
+    const c = lienzo.getBoundingClientRect();
+    return { x: e.clientX - c.left, y: e.clientY - c.top };
+  };
+
+  lienzo.addEventListener('pointerdown', e => {
+    // en pantallas táctiles solo pinta con el spray activado, para no bloquear el scroll
+    if (e.button !== 0 || (e.pointerType === 'touch' && !lienzo.classList.contains('activo'))) return;
+    lienzo.setPointerCapture(e.pointerId);
+    pintando = true;
+    muro.classList.add('pintado');
+    quieto = 0;
+    pos = previa = donde(e);
+    if (!cuadro) cuadro = requestAnimationFrame(animar);
+  });
+  lienzo.addEventListener('pointermove', e => { if (pintando) pos = donde(e); });
+  ['pointerup', 'pointercancel'].forEach(tipo => lienzo.addEventListener(tipo, () => {
+    if (!pintando) return;
+    pintando = false;
+    mensaje.hidden = false;
+  }));
+
+  colores.forEach(boton => boton.addEventListener('click', () => {
+    color = leer(boton.dataset.color);
+    colores.forEach(b => b.setAttribute('aria-pressed', b === boton));
+  }));
+
+  activar.addEventListener('click', () => {
+    const activo = lienzo.classList.toggle('activo');
+    activar.setAttribute('aria-pressed', activo);
+    activar.textContent = activo ? 'Listo' : 'Activar spray';
+  });
+
+  muro.querySelector('.muro-borrar').addEventListener('click', () => {
+    ctx.clearRect(0, 0, lienzo.width, lienzo.height);
+    gotas = [];
+    mensaje.hidden = true;
+    muro.classList.remove('pintado');
+  });
+
+  new ResizeObserver(ajustar).observe(lienzo);
+})();
+
+
+
+
+

@@ -488,6 +488,7 @@ const el = {
   const activar = muro.querySelector('.muro-activar');
   const colores = [...muro.querySelectorAll('[data-color]')];
   const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esMovil = () => matchMedia('(max-width: 768px)').matches;
   const leer = nombre => getComputedStyle(muro).getPropertyValue(nombre).trim();
   let color = leer('--muro-verde');
   let pintando = false, pos, previa, quieto = 0, gotas = [], cuadro = 0;
@@ -528,33 +529,57 @@ const el = {
 
   function spray(x, y, cantidad) {
     ctx.fillStyle = color;
+    const dispersion = esMovil() ? 5.5 : 10;
+    const tamanoPunto = esMovil() ? 0.95 : 1.3;
+
     for (let i = 0; i < cantidad; i++) {
       const a = Math.random() * Math.PI * 2;
-      const r = Math.random() * 10;
-      punto(x + Math.cos(a) * r, y + Math.sin(a) * r, Math.random() * 1.3 + .3);
+      const r = Math.random() * dispersion;
+      punto(
+        x + Math.cos(a) * r,
+        y + Math.sin(a) * r,
+        Math.random() * tamanoPunto + 0.25
+      );
     }
   }
 
   function animar() {
     if (pintando) {
       const dist = Math.hypot(pos.x - previa.x, pos.y - previa.y);
-      const tramos = Math.max(1, Math.ceil(dist / 6));
+      const paso = esMovil() ? 4 : 6;
+      const tramos = Math.max(1, Math.ceil(dist / paso));
+      const basePuntos = esMovil() ? 22 : 45;
+      const minimoPuntos = esMovil() ? 5 : 8;
+
       for (let i = 1; i <= tramos; i++) {
-        spray(previa.x + (pos.x - previa.x) * i / tramos,
-              previa.y + (pos.y - previa.y) * i / tramos,
-              Math.max(8, Math.round(45 / tramos)));
+        spray(
+          previa.x + (pos.x - previa.x) * i / tramos,
+          previa.y + (pos.y - previa.y) * i / tramos,
+          Math.max(minimoPuntos, Math.round(basePuntos / tramos))
+        );
       }
+
       // goteo: si se queda quieto, la pintura chorrea
       quieto = dist < 2 ? quieto + 1 : 0;
       if (quieto > 35 && !sinMovimiento) {
-        gotas.push({ x: pos.x + Math.random() * 16 - 8, y: pos.y + 6, resta: 25 + Math.random() * 60, color });
+        const anchoGoteo = esMovil() ? 10 : 16;
+        gotas.push({
+          x: pos.x + Math.random() * anchoGoteo - anchoGoteo / 2,
+          y: pos.y + 6,
+          resta: 25 + Math.random() * 60,
+          color
+        });
         quieto = 0;
       }
       previa = pos;
     }
+
     gotas.forEach(g => {
       ctx.fillStyle = g.color;
-      punto(g.x, g.y, g.resta > 1 ? 1.8 : 3);
+      const radioGota = g.resta > 1
+        ? (esMovil() ? 1.3 : 1.8)
+        : (esMovil() ? 2.2 : 3);
+      punto(g.x, g.y, radioGota);
       g.y += 1;
       g.resta -= 1;
     });
@@ -604,8 +629,3 @@ const el = {
 
   new ResizeObserver(ajustar).observe(lienzo);
 })();
-
-
-
-
-

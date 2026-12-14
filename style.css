@@ -1401,10 +1401,11 @@ html:has(#lightbox[open]) {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  padding: 100px 450px;
+  padding: 100px 200px;
   background-color: #080808;
   position: relative;
   overflow: hidden;
+  gap: 100px;
 }
 
 /* subtle decorative line */
@@ -3252,7 +3253,10 @@ h1 {
   .skills-grupo {align-items: center; gap: 10px;}
 
   /* Qué hago */
-  .carrusel-movil { width: 70%;}
+  .carrusel-movil { width: 100%;}
+  .carrusel-slide{ min-height: 250px; padding: 20px;}
+  .carrusel-slide h4 {font-size: 14px;}
+  .carrusel-slide ul{font-size: 14px;}
   .carrusel-btn-prev {left: -50px;}
   .carrusel-btn-next {right: -50px;}
   #que-hago {padding: 40px;}
@@ -3261,7 +3265,6 @@ h1 {
   .carpeta-container {display: none;}
 
    /* Proyectos */
-     /* Proyectos */
   #proyectos {
     padding: 40px 0;
   }
@@ -3300,8 +3303,6 @@ h1 {
   .lb-media {
   padding: 56px 56px 16px;
 }
-
-
 
   /* Contacto */
   #que-hago {padding: 40px 80px 90px 80px;}
@@ -3411,4 +3412,105 @@ h1 {
   background-position: bottom center;
   pointer-events: none;
 }
+}
+
+/* ══════════════ PANTALLAS GRANDES ══════════════ */
+
+/* ── PANTALLA  grande 1 ── */
+@media (min-width: 1920px) {
+
+  /* Header */
+  #headerbar {padding: clamp(16px, 5vw, 18px);}
+  .icono-header {width: 90px; height: 90px;}
+  #headerbar nav ul {column-gap: clamp(100px, 15.625vw, 180px);}
+  .menu-toggle {display: none}
+  /* Hero */
+  #hero::after{  top: 0; left: -550px; width: 3500px;}
+  #hero {top: 70px; height: 100vh;}
+  #hero-content{padding:0 280px;}
+  .hero-sub {font-size: 2em;}
+  .hero-left{width: clamp(320px, 30vw, 350px);}
+  .hero-right{width: clamp(100px, 30vw, 350px);}
+  .hero-right p {font-size: 1em;}
+  .card-wrapper {margin-top: -1600px; width: clamp(200px, 30vw, 400px);}
+  /* Sobre mí */
+  #sobre-mi-content {padding: 0 80px; gap:90px;}
+  .sobre-left{width: 450px;}
+  /* Experiencia */
+  .container-cards {width: 70%;}
+  #skills {width: 70%; gap: 95px; }
+  /* Que hago */
+  .tapa-wrapper {width: 490px; margin-top: -238px;}
+  .carpeta-base {width: 450px;}
+  .tarjeta-info {width: 330px; height: 305px;}
+  .tarjeta-info h4 {font-size: 17px;}
+  /* Contacto */
+  #contacto {padding: 100px 300px;}
+  /*CTA */
+  #footer-cta {padding: 70px 300px;}
+  .muro-barra {padding: 0 100px;}
+  #footer-top {padding: 52px 300px;}
+}
+
+/* ── PANTALLA  grande 2560 ── */
+@media (min-width: 2560px) {
+  /* Hero */
+  #hero-content{padding:0 280px;}
+  .hero-sub {font-size: 2.5em;}
+  .hero-left{width: clamp(320px, 30vw, 450px);}
+  .hero-right{width: clamp(100px, 30vw, 450px);}
+  .card-wrapper {margin-top: -2000px; width: clamp(300px, 30vw, 480px);}
+  #hero-content p{font-size: 1.3em;}
+
+  /* PROYECTOS*/
+  #container-proyectos {max-width: 1600px;}
+  #arte-visual {
+  --alto: 400px;        
+  --separacion: 24px;   
+}
+  /* Experiencia */
+  #skills { gap: 195px; }
+}
+
+/* ── PANTALLA  grande 3 ── */
+@media (min-width: 3440px) {
+  /* Hero */
+   #hero::after{  top: 0; left: -50px; width: 3500px;}
+  #hero {top: 70px; height: 100vh;}
+  #hero-content{padding:0 650px;}
+  .hero-left{width: clamp(320px, 30vw, 450px);}
+  .hero-right{width: clamp(100px, 30vw, 450px);}
+  .hero-right p {font-size: 1em;}
+  .card-wrapper {
+    margin-top: -1900px;
+    width: clamp(300px, 30vw, 450px);
+  }
+  /* Sobre mí */
+  #sobre-mi-content {padding: 0 80px; gap:140px;}
+  .sobre-left{width: 440px;}
+
+  /* Que hago */
+  .tapa-wrapper {
+    width: 490px;
+    margin-top: -240px;
+  }
+  .carpeta-base {width: 450px;}
+  .tarjeta-info {
+    width: 300px;
+    height: 305px;
+  }
+
+.muro-barra{padding: 0 300px;}
+  /* Contacto */
+  #contacto {
+    padding: 100px 500px;
+  }
+  /* Footer CTA */
+  #footer-cta {
+    padding: 70px 500px;
+  }
+
+  #footer-top {
+    padding: 52px 500px;
+  }
 }

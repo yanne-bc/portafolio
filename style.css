@@ -1405,7 +1405,7 @@ html:has(#lightbox[open]) {
   background-color: #080808;
   position: relative;
   overflow: hidden;
-  gap: 100px;
+  gap: 40px;
 }
 
 /* subtle decorative line */
@@ -1423,7 +1423,7 @@ html:has(#lightbox[open]) {
 .contacto-left {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 20px;
   z-index: 1;
 }
 
@@ -1760,9 +1760,6 @@ html:has(#lightbox[open]) {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect x='12' y='11' width='13' height='19' rx='3' fill='%23fff' stroke='%23000'/%3E%3Crect x='14' y='5' width='8' height='6' fill='%23999' stroke='%23000'/%3E%3Ccircle cx='5' cy='6' r='1.5' fill='%23fff'/%3E%3Ccircle cx='9' cy='9' r='1.5' fill='%23fff'/%3E%3Ccircle cx='9' cy='3' r='1' fill='%23fff'/%3E%3C/svg%3E") 4 6, crosshair;
 }
 .muro-lienzo.activo { touch-action: none; }
-
-
-
 .muro-barra, .muro-mensaje { position: absolute; z-index: 2; left: clamp(20px, 12vw, 196px); right: clamp(20px, 12vw, 196px); }
 .muro-barra { bottom: 26px; display: flex; align-items: center; justify-content: center; gap: 20px; }
 .muro-colores { display: flex; gap: 4px; }
@@ -2317,16 +2314,17 @@ header {
 
   /* Contacto */
   #contacto {
-    padding: 100px 110px;
+    padding: 100px 160px;
+    gap:0;
   }
-
+ .contacto-left{gap:20px; }
   /* Footer CTA */
   #footer-cta {
-    padding: 70px 80px;
+    padding: 70px 180px;
   }
 
   #footer-top {
-    padding: 52px 80px;
+    padding: 52px 180px;
   }
 }
 
@@ -2515,10 +2513,10 @@ header {
 .subseccion-ancha > h3 { padding: 0 100px; }
   /* ── CONTACTO ── */
   #contacto {
-    padding: 50px;
-    gap: 40px;
+    padding: 70px 100px;
+    gap: 0;
   }
-
+ .contacto-left{gap:20px; }
   #contacto h2 {
     font-size: 1.9em;
   }
@@ -2529,11 +2527,11 @@ header {
 
   /* ── FOOTER ── */
   #footer-cta {
-    padding: 70px 50px;
+    padding: 70px 100px;
   }
 
   #footer-top {
-    padding: 44px 80px;
+    padding: 44px 100px;
   }
 
   .footer-cta-ilustracion {
@@ -3041,15 +3039,15 @@ header .btn-contacto { display: none; }
   /* Contacto */
   #contacto {
     grid-template-columns: 1fr;
-    padding: 60px 80px;
-    column-gap: 40px;
+    padding: 70px 80px;
+    gap: 40px;
   }
 
   .titulos {
     align-items: center;
     text-align: center;
   }
-
+ .contacto-left{gap:20px; }
   .contacto-left>p {
     align-items: center;
     text-align: center;
@@ -3123,12 +3121,8 @@ header .btn-contacto { display: none; }
     justify-content: center;
     align-items: center;
   }
-
   .footer-deco-1,
-  .footer-deco-2 {
-    display: none;
-  }
-
+  .footer-deco-2 { display: none;}¡
   #muro .muro-barra {
     left: clamp(60px, 13vw, 200px);
     right: clamp(60px, 13vw, 200px);
@@ -3253,7 +3247,7 @@ h1 {
   .skills-grupo {align-items: center; gap: 10px;}
 
   /* Qué hago */
-  .carrusel-movil { width: 100%;}
+  .carrusel-movil { width: 90%;}
   .carrusel-slide{ min-height: 250px; padding: 20px;}
   .carrusel-slide h4 {font-size: 14px;}
   .carrusel-slide ul{font-size: 14px;}
@@ -3306,6 +3300,8 @@ h1 {
 
   /* Contacto */
   #que-hago {padding: 40px 80px 90px 80px;}
+  #contacto{padding: 40px; }
+  .contacto-left{gap:20px; }
   #contacto h2 {font-size: 1.7em;}
   .contacto-right form {padding: 18px;}
 

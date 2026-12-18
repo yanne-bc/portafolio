@@ -486,12 +486,36 @@ const el = {
   const ctx = lienzo.getContext('2d');
   const mensaje = muro.querySelector('.muro-mensaje');
   const activar = muro.querySelector('.muro-activar');
+  const borrar = muro.querySelector('.muro-borrar');
   const colores = [...muro.querySelectorAll('[data-color]')];
   const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tactil = matchMedia('(pointer: coarse)').matches;
   const esMovil = () => matchMedia('(max-width: 768px)').matches;
   const leer = nombre => getComputedStyle(muro).getPropertyValue(nombre).trim();
+  const MENSAJE = 'Linda marca. ¿Creamos la tuya? <a href="#contacto">Escríbeme</a>';
   let color = leer('--muro-verde');
-  let pintando = false, pos, previa, quieto = 0, gotas = [], cuadro = 0;
+  let pintando = false, pos, previa, quieto = 0, gotas = [], cuadro = 0, espera = 0;
+
+  const activo = () => lienzo.classList.contains('activo');
+
+  // Un solo lugar decide qué se ve: Borrar y el mensaje final
+  function actualizar() {
+    const hay = muro.classList.contains('pintado');
+    borrar.hidden = !(hay && activo());
+    clearTimeout(espera);
+    const listo = hay && !pintando && !(tactil && activo());
+    if (!listo) { mensaje.innerHTML = ''; return; }
+    // desktop: pequeña pausa tras soltar; móvil: al presionar "Listo"
+    espera = setTimeout(() => { mensaje.innerHTML = MENSAJE; }, tactil ? 0 : 700);
+  }
+
+  function fijarSpray(on) {
+    lienzo.classList.toggle('activo', on);
+    activar.setAttribute('aria-pressed', on);
+    activar.textContent = on ? 'Listo' : 'Activar spray';
+    actualizar();
+  }
+  fijarSpray(!tactil); // desktop pinta directo; táctil empieza apagado para no bloquear el scroll
 
   // Animación de entrada al entrar la sección #muro en pantalla
   if (!sinMovimiento && 'IntersectionObserver' in window) {
@@ -593,20 +617,20 @@ const el = {
   };
 
   lienzo.addEventListener('pointerdown', e => {
-    // en pantallas táctiles solo pinta con el spray activado, para no bloquear el scroll
-    if (e.button !== 0 || (e.pointerType === 'touch' && !lienzo.classList.contains('activo'))) return;
+    if (e.button !== 0 || !activo()) return;
     lienzo.setPointerCapture(e.pointerId);
     pintando = true;
     muro.classList.add('pintado');
     quieto = 0;
     pos = previa = donde(e);
+    actualizar();
     if (!cuadro) cuadro = requestAnimationFrame(animar);
   });
   lienzo.addEventListener('pointermove', e => { if (pintando) pos = donde(e); });
   ['pointerup', 'pointercancel'].forEach(tipo => lienzo.addEventListener(tipo, () => {
     if (!pintando) return;
     pintando = false;
-    mensaje.hidden = false;
+    actualizar();
   }));
 
   colores.forEach(boton => boton.addEventListener('click', () => {
@@ -614,17 +638,13 @@ const el = {
     colores.forEach(b => b.setAttribute('aria-pressed', b === boton));
   }));
 
-  activar.addEventListener('click', () => {
-    const activo = lienzo.classList.toggle('activo');
-    activar.setAttribute('aria-pressed', activo);
-    activar.textContent = activo ? 'Listo' : 'Activar spray';
-  });
+  activar.addEventListener('click', () => fijarSpray(!activo()));
 
-  muro.querySelector('.muro-borrar').addEventListener('click', () => {
+  borrar.addEventListener('click', () => {
     ctx.clearRect(0, 0, lienzo.width, lienzo.height);
     gotas = [];
-    mensaje.hidden = true;
     muro.classList.remove('pintado');
+    actualizar();
   });
 
   new ResizeObserver(ajustar).observe(lienzo);

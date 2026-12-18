@@ -1718,7 +1718,7 @@ html:has(#lightbox[open]) {
 
 /*–––– MURO GRAFFITI ––––*/
 #muro {
-  --muro-verde: #B5E655; 
+  --muro-verde: #B5E655;
   --muro-rosa: #DD7A8C;
   --muro-blanco: #F5F5F5;
   position: relative;
@@ -1730,7 +1730,6 @@ html:has(#lightbox[open]) {
   user-select: none;
   -webkit-user-select: none;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  
 }
 .muro-titulo {
   position: absolute;
@@ -1751,7 +1750,9 @@ html:has(#lightbox[open]) {
   transform: translateY(14px);
   opacity: 0;
 }
-#muro.pintado .muro-titulo { opacity: 0; }
+#muro.muro-visible .muro-titulo { opacity: 1; transform: translateY(0); }
+#muro.muro-visible.pintado .muro-titulo { opacity: 0; transform: translateY(-6px); }
+
 .muro-lienzo {
   position: absolute;
   inset: 0;
@@ -1760,7 +1761,18 @@ html:has(#lightbox[open]) {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect x='12' y='11' width='13' height='19' rx='3' fill='%23fff' stroke='%23000'/%3E%3Crect x='14' y='5' width='8' height='6' fill='%23999' stroke='%23000'/%3E%3Ccircle cx='5' cy='6' r='1.5' fill='%23fff'/%3E%3Ccircle cx='9' cy='9' r='1.5' fill='%23fff'/%3E%3Ccircle cx='9' cy='3' r='1' fill='%23fff'/%3E%3C/svg%3E") 4 6, crosshair;
 }
 .muro-lienzo.activo { touch-action: none; }
-.muro-barra, .muro-mensaje { position: absolute; z-index: 2; left: clamp(20px, 12vw, 196px); right: clamp(20px, 12vw, 196px); }
+.muro-lienzo:not(.activo) { cursor: default; }
+
+.muro-barra, .muro-mensaje {
+  position: absolute;
+  z-index: 2;
+  left: clamp(20px, 12vw, 196px);
+  right: clamp(20px, 12vw, 196px);
+  pointer-events: none;            /* no bloquean el pintado */
+}
+.muro-barra > *, .muro-mensaje a { pointer-events: auto; }
+.muro-ayuda { pointer-events: none; }
+
 .muro-barra { bottom: 26px; display: flex; align-items: center; justify-content: center; gap: 20px; }
 .muro-colores { display: flex; gap: 4px; }
 #muro .muro-colores button {
@@ -1774,7 +1786,10 @@ html:has(#lightbox[open]) {
 #muro [data-color="--muro-rosa"] { background: var(--muro-rosa); }
 #muro [data-color="--muro-blanco"] { background: var(--muro-blanco); }
 #muro .muro-colores [aria-pressed="true"] { outline: 2px solid #fff; outline-offset: -4px; }
+
 .muro-ayuda { font-size: .75rem; color: #aaa; }
+#muro.pintado .muro-ayuda { display: none; }   /* ya aprendió, se va */
+
 .muro-activar, .muro-borrar {
   min-height: 44px;
   padding: 0 18px;
@@ -1784,31 +1799,57 @@ html:has(#lightbox[open]) {
   color: #fff;
   font: 600 .8rem Montserrat, sans-serif;
   cursor: pointer;
+  white-space: nowrap;
 }
 .muro-activar { display: none; }
 .muro-activar[aria-pressed="true"] { background: var(--muro-verde); color: #080808; }
 .muro-borrar { margin-left: auto; }
-.muro-mensaje { bottom: 84px; margin: 0; text-align: center; font-weight: 600; text-shadow: 0 0 8px #000; }
-.muro-mensaje a { display: inline-block; padding: 10px 6px; color: var(--muro-rosa); } 
-#muro button:focus-visible, #muro a:focus-visible { outline: 2px solid var(--muro-verde); }
 
-#muro.muro-visible .muro-titulo {
-  opacity: 1;
-  transform: translateY(0);
+/* El único llamado a la acción */
+.muro-mensaje {
+  bottom: 84px;
+  top: auto;
+  left: 12px;
+  right: 12px;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin: 0 auto;
+  padding: 0 14px;
+  border-radius: 30px;
+  background: rgba(15, 15, 15, .92);
+  text-align: center;
+  font-size: .85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.muro-mensaje:empty { display: none; }
+.muro-mensaje a {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 10px 4px;
+  color: var(--muro-rosa);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* Mantiene prioridad al pintar incluso si tiene .muro-visible */
-#muro.muro-visible.pintado .muro-titulo {
-  opacity: 0;
-  transform: translateY(-6px);
-}
-
+#muro button:focus-visible, #muro a:focus-visible { outline: 2px solid var(--muro-verde); outline-offset: 2px; }
 
 @media (pointer: coarse) {
-  .muro-activar { display: block; }
   .muro-ayuda { display: none; }
+  .muro-activar { display: block; margin-left: auto; }
+  .muro-borrar { margin-left: 0; }
 }
 
+@media (max-width: 600px) {
+  .muro-barra, .muro-mensaje { left: 12px; right: 12px; }
+  .muro-barra { gap: 8px; }
+  .muro-colores { gap: 0; }
+  .muro-activar, .muro-borrar { padding: 0 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .muro-titulo { transition: none; }
+}
 /* FOOTER */
 footer {
   width: 100%;

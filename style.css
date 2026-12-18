@@ -1840,13 +1840,6 @@ html:has(#lightbox[open]) {
   .muro-borrar { margin-left: 0; }
 }
 
-@media (max-width: 600px) {
-  .muro-barra, .muro-mensaje { left: 12px; right: 12px; }
-  .muro-barra { gap: 8px; }
-  .muro-colores { gap: 0; }
-  .muro-activar, .muro-borrar { padding: 0 14px; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .muro-titulo { transition: none; }
 }

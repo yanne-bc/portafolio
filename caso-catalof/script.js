@@ -1,8 +1,10 @@
 // Header scroll
-const header = document.getElementById('caso-header');
-window.addEventListener('scroll', () => {
-  header.classList.toggle('scrolled', window.scrollY > 40);
-});
+const header = document.getElementById('caso-header') || document.querySelector('header');
+if (header) {
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+}
 
 // Scroll reveal
 const reveals = document.querySelectorAll('.reveal');
@@ -17,4 +19,3 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.1 });
 reveals.forEach(el => observer.observe(el));
-

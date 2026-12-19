@@ -477,7 +477,6 @@ const el = {
   }, { passive: true });
 })();
 
-
 // MURO GRAFFITI
 (() => {
   const muro = document.querySelector('#muro');
@@ -492,7 +491,21 @@ const el = {
   const tactil = matchMedia('(pointer: coarse)').matches;
   const esMovil = () => matchMedia('(max-width: 768px)').matches;
   const leer = nombre => getComputedStyle(muro).getPropertyValue(nombre).trim();
-  const MENSAJE = 'Linda marca. ¿Creamos la tuya? <a href="#contacto">Escríbeme</a>';
+
+  const TEXTOS = {
+    es: {
+      mensaje: 'Linda marca. ¿Creamos la tuya? <a href="#contacto">Escríbeme</a>',
+      listo: 'Listo',
+      activar: 'Activar spray'
+    },
+    en: {
+      mensaje: 'Nice tag. Shall we create yours? <a href="#contacto">Write me</a>',
+      listo: 'Done',
+      activar: 'Activate spray'
+    }
+  };
+  const t = () => TEXTOS[document.documentElement.lang.startsWith('en') ? 'en' : 'es'];
+
   let color = leer('--muro-verde');
   let pintando = false, pos, previa, quieto = 0, gotas = [], cuadro = 0, espera = 0;
 
@@ -506,13 +519,18 @@ const el = {
     const listo = hay && !pintando && !(tactil && activo());
     if (!listo) { mensaje.innerHTML = ''; return; }
     // desktop: pequeña pausa tras soltar; móvil: al presionar "Listo"
-    espera = setTimeout(() => { mensaje.innerHTML = MENSAJE; }, tactil ? 0 : 700);
+    espera = setTimeout(() => { mensaje.innerHTML = t().mensaje; }, tactil ? 0 : 700);
+  }
+
+  function traducir() {
+    activar.textContent = activo() ? t().listo : t().activar;
+    if (mensaje.innerHTML) mensaje.innerHTML = t().mensaje;
   }
 
   function fijarSpray(on) {
     lienzo.classList.toggle('activo', on);
     activar.setAttribute('aria-pressed', on);
-    activar.textContent = on ? 'Listo' : 'Activar spray';
+    activar.textContent = on ? t().listo : t().activar;
     actualizar();
   }
   fijarSpray(!tactil); // desktop pinta directo; táctil empieza apagado para no bloquear el scroll
@@ -648,4 +666,10 @@ const el = {
   });
 
   new ResizeObserver(ajustar).observe(lienzo);
+
+  // Si cambias el idioma (html lang), se actualizan los textos al instante
+  new MutationObserver(traducir).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['lang']
+  });
 })();

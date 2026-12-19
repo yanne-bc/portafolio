@@ -41,6 +41,31 @@ body {
   overflow-x: hidden;
 }
 
+.lang-switch {
+  display: flex;
+  align-items: center;
+  margin-left: 1.5rem;
+  padding: .2rem;
+  border-radius: 99px;
+  border: 1px solid rgba(255,255,255,.12);
+  font-size: 1rem;
+  letter-spacing: .1em;
+  line-height: 1;
+}
+.lang-switch span { display: none; }
+.lang-switch a {
+  padding: .35rem .7rem;
+  border-radius: 99px;
+  color: #bdbdbd;
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.lang-switch a:hover { color: #DD7A8C; }
+.lang-switch a.active {
+  background: rgba(221,122,140,.2);
+  color: #DD7A8C;
+}
+
 
 /* ── HEADER ─────────────────────────────────── */
 header {

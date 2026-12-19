@@ -68,6 +68,37 @@ body {
   overflow: clip;
 }
 
+/* ES|EN */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: .2rem;
+  border-radius: 99px;
+  border: 1px solid rgba(255,255,255,.12);
+  font-size: 1rem;
+  letter-spacing: .1em;
+  line-height: 1;
+}
+
+.lang-switch span { display: none; }
+
+.lang-switch a {
+  padding: .35rem .7rem;
+  border-radius: 99px;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+
+.lang-switch a:hover { color: #DD7A8C; }
+
+.lang-switch a.active {
+  background: rgba(221,122,140,.2);
+  color: #DD7A8C;
+  font-weight: 600;
+}
+
 /* EMPIEZA HEADER */
 header {
   background: rgba(8, 8, 8, 0.5);
@@ -114,7 +145,7 @@ header.autohide {
 }
 
 #headerbar nav a {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.6);
   font-family: Montserrat;
   font-size: 0.85em;
   text-transform: uppercase;

@@ -47,7 +47,7 @@
 	<div id="container"> 
 		<header>
 			<div id="headerbar">
-				<a href="#hero" class="icono-header">
+				<a href="#hero" class="icono-header" aria-label="Ir al inicio">
 					<svg id="Capa_1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080">
 						<defs>
 							<style>
@@ -67,30 +67,31 @@
 						d="M496,522.59s22.49-1.85,31.25-9.9c9.3-8.56,10.3-23.16,12.77-45.84.94-.86-.55,25.21,10.29,43.46,5.62,9.47,34.87,11.69,34.39,12.28,0,0-24.8,2-33.73,11.5s-11.11,44-11.11,44-1.73-34.27-10.95-43.79C518.94,523.91,496,522.59,496,522.59Z" />
 					</svg>
 				</a>
-				<nav>
-					<ul class="nav-list">
+								<nav aria-label="Principal">
+					<ul class="nav-list" id="nav-list">
 						<li><a href="#sobre-mi">Sobre mí</a></li>
-            <li><a href="#proyectos">Proyectos</a></li>
+						<li><a href="#proyectos">Proyectos</a></li>
 						<li><a href="#experiencia">Experiencia</a></li>
 						<li><a href="#que-hago">Qué hago</a></li>
 						<li class="nav-contacto-movil"><a href="#contacto" class="btn-contacto">Contáctame</a></li>
 					</ul>
 				</nav>
 
-        <div class="lang-switch" role="group" aria-label="Idioma">
-  <a href="index.html" lang="es" hreflang="es" class="active" aria-current="true">ES</a>
-  <span aria-hidden="true">|</span>
-  <a href="index-en.html" lang="en" hreflang="en">EN</a>
-</div>
+				<div class="header-actions">
+					<div class="lang-switch" role="group" aria-label="Idioma">
+						<a href="index.html" lang="es" hreflang="es" class="active" aria-current="true">ES</a>
+						<a href="index-en.html" lang="en" hreflang="en">EN</a>
+					</div>
 
-				<a href="#contacto" class="btn-contacto">Contáctame <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M7 7H14.2M7 11.8H11.2M20.2 10.6C20.2 11.98 19.9088 13.292 19.3845 14.478L20.2018 20.1991L15.2989 18.9734C13.9099 19.7545 12.307 20.2 10.6 20.2C5.29807 20.2 1 15.9019 1 10.6C1 5.29807 5.29807 1 10.6 1C15.9019 1 20.2 5.29807 20.2 10.6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</svg></a>
+					<a href="#contacto" class="btn-contacto">Contáctame <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M7 7H14.2M7 11.8H11.2M20.2 10.6C20.2 11.98 19.9088 13.292 19.3845 14.478L20.2018 20.1991L15.2989 18.9734C13.9099 19.7545 12.307 20.2 10.6 20.2C5.29807 20.2 1 15.9019 1 10.6C1 5.29807 5.29807 1 10.6 1C15.9019 1 20.2 5.29807 20.2 10.6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+					</svg></a>
 
-				<div class="menu-toggle">
-					<span></span>
-					<span></span>
-					<span></span>
+					<button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-list">
+						<span></span>
+						<span></span>
+						<span></span>
+					</button>
 				</div>
 			</div>
 		</header>
@@ -101,45 +102,49 @@
 			<!-- EMPIEZA HERO -->
 <section id="hero">
   <img src="imagenes/hero-bg.jpg" class="hero-bg" alt="">
-  
+
   <div id="hero-content">
 
-<div class="hero-left">
-  <div class="titulo-hero">
-    <img src="imagenes/disenadora-texto.png" class="hero-titulo hero-titulo-desktop" alt="Diseñadora UX/UI">
-    <img src="imagenes/disenadora-texto-mobile.png" class="hero-titulo hero-titulo-mobile" alt="Diseñadora UX/UI">
-  </div>
-  <span class="hero-sub">WEB UX/UI</span>
-</div>
-
-	<div class="card-wrapper" id="card">
-  <div class="card-inner">
-    <div class="card-face card-front">
-      <picture>
-        <source media="(max-width: 480px)" srcset="imagenes/photocheck-cuadrado-front.png">
-        <img src="imagenes/front.png" alt="Credencial de diseño UX/UI frontal">
-      </picture>
-    </div>
-    <div class="card-face card-back">
-      <picture>
-        <source media="(max-width: 480px)" srcset="imagenes/photocheck-cuadrado-back.png">
-        <img src="imagenes/back.png" alt="Credencial de diseño UX/UI reverso">
-      </picture>
-    </div>
-  </div>
-</div>
-	  
-    <div class="hero-right">
-      <p>Creo marcas con identidad y desarrollo interfaces web, de Figma al código.</p>
-      <a href="#proyectos" class="btn-hero">
-        Ver Proyectos
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-          <path d="M12.8333 7.625L17 12M17 12L12.8333 16.375M17 12L7 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
+    <div class="card-wrapper" id="card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <picture>
+            <source media="(max-width: 480px)" srcset="imagenes/photocheck-cuadrado-front.png">
+            <img src="imagenes/front.png" alt="Credencial de diseño UX/UI frontal">
+          </picture>
+        </div>
+        <div class="card-face card-back">
+          <picture>
+            <source media="(max-width: 480px)" srcset="imagenes/photocheck-cuadrado-back.png">
+            <img src="imagenes/back.png" alt="Credencial de diseño UX/UI reverso">
+          </picture>
+        </div>
+      </div>
     </div>
 
-	<h1> Diseñadora web en Lima, Perú</h1>
+    <div class="hero-texto">
+
+      <div class="hero-left">
+        <div class="titulo-hero">
+          <img src="imagenes/disenadora-texto.png" class="hero-titulo hero-titulo-desktop" alt="Diseñadora UX/UI">
+          <img src="imagenes/disenadora-texto-mobile.png" class="hero-titulo hero-titulo-mobile" alt="Diseñadora UX/UI">
+        </div>
+        <span class="hero-sub">WEB UX/UI</span>
+      </div>
+
+      <div class="hero-right">
+        <p>Creo marcas con identidad y desarrollo interfaces web, de Figma al código.</p>
+        <a href="#proyectos" class="btn-hero">
+          Ver Proyectos
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12.8333 7.625L17 12M17 12L12.8333 16.375M17 12L7 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+
+    <h1>Diseñadora web en Lima, Perú</h1>
   </div>
 </section>
 <!-- TERMINA HERO -->

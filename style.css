@@ -2563,7 +2563,7 @@ header {
     align-items: center;
   }
 
-  .hero-left { gap: 6px; }
+  .hero-left { gap: 0px; }
   .hero-right { gap: 14px; text-align: left; }
 
   .hero-titulo-desktop { display: none; }

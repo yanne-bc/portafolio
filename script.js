@@ -675,4 +675,18 @@ const el = {
 })();
 
 
+// PESTAÑA ANIMADA TEXTO
+const tituloOriginal = document.title;
+const esIngles = document.documentElement.lang === "en";
 
+const mensajePestana = esIngles
+  ? "Come back, let's talk? ✦"
+  : "Vuelve, ¿Hablamos? ✦";
+
+window.addEventListener("blur", () => {
+  document.title = mensajePestana;
+});
+
+window.addEventListener("focus", () => {
+  document.title = tituloOriginal;
+});

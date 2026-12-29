@@ -26,6 +26,8 @@ img { max-width: 100%; display: block; }
   --bg-alt:      #0e0408;
   --text-muted:  rgba(255,255,255,0.45);
   --border:      rgba(255,255,255,0.08);
+  --text-parrafo:      rgba(255,255,255,0.85);
+  --text-parrafo-soft: rgba(255,255,255,0.75);
 
   /* Catalof paleta */
   --cat-fucsia:  #E8006F;
@@ -40,108 +42,139 @@ body {
   overflow-x: hidden;
 }
 
-/* ES | EN */
-.lang-switch {
-  display: flex;
-  align-items: center;
-  margin-left: 1.5rem;
-  padding: .2rem;
-  border-radius: 99px;
-  border: 1px solid rgba(255,255,255,.12);
-  font-size: 1rem;
-  letter-spacing: .1em;
-  line-height: 1;
-}
-.lang-switch span { display: none; }
-.lang-switch a {
-  padding: .35rem .7rem;
-  border-radius: 99px;
-  color: #bdbdbd;
-  text-decoration: none;
-  transition: background .2s, color .2s;
-}
-.lang-switch a:hover { color: #DD7A8C; }
-.lang-switch a.active {
-  background: rgba(221,122,140,.2);
-  color: #DD7A8C;
-}
-
 /* ── HEADER ─────────────────────────────────── */
 header {
-  background: rgba(8,8,8,0.5);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border-bottom: 1px solid rgba(255,255,255,0.05);
-  transition: background 0.4s ease, border-color 0.4s ease;
+  background: rgba(8, 8, 8, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
   z-index: 1000;
 }
 
-header.scrolled {
-  background: rgba(8,8,8,0.85);
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-}
-
+/* Una sola fila: volver | logo centrado | acciones */
 #headerbar {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: 16px 60px;
+  column-gap: 16px;
+  padding: 12px clamp(16px, 5vw, 60px);
 }
 
+/* Logo */
 .icono-header {
-  width: 70px;
-  height: 70px;
+  display: block;
+  width: clamp(48px, 8vw, 70px);
+  height: clamp(48px, 8vw, 70px);
 }
+.icono-header svg { display: block; width: 100%; height: 100%; }
 
+/* Volver */
 .btn-volver {
-  display: flex;
+  justify-self: start;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: rgba(255,255,255,0.55);
+  min-height: 44px;
+  padding: 8px 16px;
+  color: rgba(255, 255, 255, 0.6);
   font-size: 0.8em;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 1.5px;
-  padding: 8px 16px;
   border-radius: 40px;
   border: 1px solid var(--border);
   transition: color 0.25s, border-color 0.25s, background 0.25s;
 }
+.btn-volver svg { flex-shrink: 0; stroke: currentColor; }
 
-.btn-volver:hover {
-  color: var(--rosa);
-  border-color: rgba(221,122,140,0.4);
-  background: rgba(221,122,140,0.06);
-}
-
-.btn-volver svg { stroke: currentColor; }
-
-.header-meta {
+/* Derecha */
+.header-actions {
+  justify-self: end;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: clamp(10px, 1.5vw, 20px);
 }
+
+.header-meta { display: flex; align-items: center; gap: 12px; }
 
 .caso-tag {
   font-size: 0.7em;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 2px;
+  white-space: nowrap;
   color: var(--rosa);
-  background: rgba(221,122,140,0.1);
-  border: 1px solid rgba(221,122,140,0.25);
+  background: rgba(221, 122, 140, 0.1);
+  border: 1px solid rgba(221, 122, 140, 0.25);
   padding: 5px 12px;
   border-radius: 20px;
 }
 
-.caso-año {
-  font-size: 0.75em;
-  font-weight: 300;
-  color: var(--text-muted);
+.caso-año { font-size: 0.75em; font-weight: 300; color: var(--text-muted); }
+
+/* ES | EN */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 1.5rem;
+  padding: 3px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.8em;
+  letter-spacing: 0.1em;
+  line-height: 1;
 }
 
+.lang-switch a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 99px;
+  color: rgba(255, 255, 255, 0.7);
+  transition: background 0.2s, color 0.2s;
+}
+
+.lang-switch span { display: none; }
+.lang-switch a:hover { color: var(--rosa); }
+.lang-switch a.active {
+  background: rgba(221, 122, 140, 0.2);
+  color: var(--rosa);
+}
+
+.lang-switch a[aria-current="page"] {
+  background: rgba(221, 122, 140, 0.2);
+  color: var(--rosa);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* Hover solo con mouse (no se queda pegado en táctil) */
+@media (hover: hover) {
+  .btn-volver:hover {
+    color: var(--rosa);
+    border-color: rgba(221, 122, 140, 0.4);
+    background: rgba(221, 122, 140, 0.06);
+  }
+  .lang-switch a:not([aria-current]):hover {
+    color: var(--rosa);
+    background: rgba(221, 122, 140, 0.1);
+  }
+}
+
+/* Foco visible con teclado */
+header a:focus-visible {
+  outline: 2px solid var(--rosa);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-volver, .lang-switch a { transition: none; }
+}
 /* ── HERO ────────────────────────────────────── */
 #caso-hero {
   background: var(--bg);
@@ -189,10 +222,10 @@ header.scrolled {
 }
 
 .caso-desc {
-  font-size: 1.05em;
+  font-size: 1.12em;
   line-height: 1.8;
-  color: rgba(255,255,255,0.7);
-  font-weight: 300;
+  color: rgba(255,255,255,0.88);
+  font-weight: 400;
 }
 
 .caso-tags {
@@ -326,10 +359,10 @@ header.scrolled {
 }
 
 .seccion-contenido > p {
-  font-size: 0.95em;
+  font-size: 1.02em;
   line-height: 1.8;
-  color: rgba(255,255,255,0.6);
-  font-weight: 300;
+  color: var(--text-parrafo);
+  font-weight: 400;
   max-width: 660px;
 }
 
@@ -367,10 +400,10 @@ header.scrolled {
 }
 
 .insight-card p {
-  font-size: 0.82em;
+  font-size: 0.9em;
   line-height: 1.7;
-  color: var(--text-muted);
-  font-weight: 300;
+  color: var(--text-parrafo-soft);
+  font-weight: 400;
 }
 
 /* ── ANTES / DESPUÉS ─────────────────────────── */
@@ -384,6 +417,8 @@ header.scrolled {
 .ad-item {
   flex: 1;
   display: flex;
+  justify-content: center;
+  align-items: center;
   flex-direction: column;
   gap: 12px;
 }
@@ -473,10 +508,10 @@ header.scrolled {
 }
 
 .estrategia-item p {
-  font-size: 0.82em;
+  font-size: 0.9em;
   line-height: 1.7;
-  color: var(--text-muted);
-  font-weight: 300;
+  color: var(--text-parrafo-soft);
+  font-weight: 400;
 }
 
 .estrategia-item p em {
@@ -535,10 +570,10 @@ header.scrolled {
 }
 
 .sv-desc {
-  font-size: 0.88em;
+  font-size: 0.92em;
   line-height: 1.8;
-  color: rgba(255,255,255,0.6);
-  font-weight: 300;
+  color: var(--text-parrafo-soft);
+  font-weight: 400;
 }
 
 .paleta {
@@ -673,10 +708,10 @@ header.scrolled {
 }
 
 .reflexion-item p {
-  font-size: 0.82em;
+  font-size: 0.9em;
   line-height: 1.7;
-  color: var(--text-muted);
-  font-weight: 300;
+  color: var(--text-parrafo-soft);
+  font-weight: 400;
 }
 
 /* ── NAVEGACIÓN ──────────────────────────────── */
@@ -746,7 +781,7 @@ header.scrolled {
 .footer-inner p {
   font-size: 0.75em;
   font-weight: 300;
-  color: #333;
+  color: rgba(255,255,255,0.5);
 }
 
 .btn-contacto {
@@ -789,6 +824,11 @@ header.scrolled {
    1440px — Pantallas grandes
    ============================================ */
 @media (max-width: 1440px) {
+  /* Header */
+  #headerbar {
+    padding: 16px 60px;
+  }
+
   #caso-hero           { padding: 60px 80px 0; }
   .caso-hero-content   { gap: 120px; }
   .caso-hero-left h1   { font-size: 3.8em; }
@@ -805,6 +845,12 @@ header.scrolled {
    Aquí los posts de 4 cols empiezan a apretar.
    ============================================ */
 @media (max-width: 1200px) {
+  .caso-desc           { font-size: 1.06em; }
+  /* Header */
+  #headerbar {
+    padding: 14px 48px;
+  }
+
   #caso-hero           { padding: 50px 60px 0; }
   .caso-hero-content   { gap: 80px; }
   .caso-hero-left h1   { font-size: 3.4em; }
@@ -827,11 +873,16 @@ header.scrolled {
    1024px — Laptop pequeño / Tablet horizontal
    ============================================ */
 @media (max-width: 1024px) {
+  /* Header */
+  #headerbar {
+    padding: 14px 32px;
+  }
+
   #caso-hero           { padding: 50px 50px 0; }
   .caso-hero-content   { gap: 40px; min-height: auto; }
   .caso-hero-left h1   { font-size: 3em; }
   .caso-hero-right img { width: 440px; }
-  .caso-desc           { font-size: 0.95em; }
+  .caso-desc           { font-size: 1em; }
 
   .caso-seccion        { padding: 60px 50px; }
   .seccion-inner       { grid-template-columns: 140px 1fr; gap: 40px; }
@@ -850,18 +901,35 @@ header.scrolled {
    Todo pasa a 1 columna
    ============================================ */
 @media (max-width: 768px) {
-
-  /* ── HEADER ─────────────────────────────── */
-  #headerbar {
-    padding: 14px 20px;
-    flex-wrap: wrap;
-    gap: 10px;
+  /* Header */
+  #headerbar { column-gap: 8px; padding-block: 8px; }
+  .icono-header {
+    width: 48px;
+    height: 48px;
   }
-  .icono-header        { width: 50px; height: 50px; }
-  .btn-volver          { font-size: 0.72em; padding: 6px 12px; }
-  .header-meta         { gap: 8px; }
-  .caso-tag            { font-size: 0.62em; }
-  .caso-año            { display: none; }
+  .caso-tag {
+    font-size: 0.6em;
+  }
+  .caso-año {
+    display: none;
+  }
+  .header-meta { display: none; }
+  .btn-volver {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  /* texto oculto visualmente, pero lo lee el lector de pantalla */
+  .btn-volver span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+
 
   /* ── HERO ────────────────────────────────── */
   #caso-hero           { padding: 50px 24px 0; }
@@ -873,6 +941,7 @@ header.scrolled {
   }
   .caso-hero-left      { max-width: 100%; gap: 16px; }
   .caso-hero-left h1   { font-size: 2.8em; line-height: 1.05; }
+  .caso-desc           { font-size: 0.98em; }
   .caso-tags           { gap: 6px; }
   .caso-tags span      { font-size: 0.65em; padding: 5px 10px; }
   .caso-hero-right     { width: 100%; align-self: center; }
@@ -912,7 +981,7 @@ header.scrolled {
   .seccion-label .label { font-size: 0.65em; }
   .seccion-contenido    { gap: 20px; }
   .seccion-contenido h2 { font-size: 1.7em; }
-  .seccion-contenido > p { font-size: 0.9em; }
+  .seccion-contenido > p { font-size: 0.98em; }
 
   /* ── INSIGHT CARDS ───────────────────────── */
   .insight-cards        { grid-template-columns: 1fr; gap: 12px; }
@@ -958,11 +1027,19 @@ header.scrolled {
    Solo ajustes de tamaño, no hay cambios de layout
    ============================================ */
 @media (max-width: 480px) {
-  #headerbar            { padding: 12px 16px; }
-  .icono-header         { width: 42px; height: 42px; }
+  /* Header */
+  #headerbar {
+    padding: 10px 16px;
+  }
+  .icono-header {
+    width: 40px;
+    height: 40px;
+  }
+
   #caso-hero            { padding: 30px 16px 0; }
   .caso-hero-left h1    { font-size: 2.2em; }
-  .caso-desc            { font-size: 0.88em; }
+  .caso-desc            { font-size: 0.95em; }
+  .seccion-contenido > p { font-size: 0.95em; }
   .caso-seccion         { padding: 40px 16px; }
   .seccion-contenido h2 { font-size: 1.4em; }
   .slogan-texto         { font-size: 1.1em; }
@@ -975,4 +1052,10 @@ header.scrolled {
   #navegacion-casos     { padding: 30px 16px; }
   .footer-inner         { padding: 20px 16px; }
   
+}
+
+
+@media (max-width: 360px) {
+  .lang-switch { font-size: 0.72em; }
+  .lang-switch a { min-width: 38px; padding: 0 9px; }
 }

@@ -3321,9 +3321,7 @@ header .btn-contacto { display: none; }
 
   }
 
-  .hero-titulo {
-  max-width: clamp(200px, 62vw, 300px);
-}
+  .hero-titulo {max-width: clamp(200px, 62vw, 300px);}
 
   .hero-left,
   .hero-right {
@@ -3366,8 +3364,8 @@ header .btn-contacto { display: none; }
   #hero::after {
   content: "";
   position: absolute;
-  bottom: -40px; 
-  width: 478px;
+  bottom: -100px;
+  width: 480px;
   height: 250px;  
   background-image: url('imagenes/rayon.png');
   background-repeat: no-repeat;
@@ -3375,7 +3373,7 @@ header .btn-contacto { display: none; }
   background-position: bottom center;
   z-index: 2;   
   pointer-events: none; 
-  opacity: 100%;
+  opacity: 50%;
 }
 
 /* sobre mi */
@@ -3426,45 +3424,17 @@ header .btn-contacto { display: none; }
   .carpeta-container {display: none;}
 
    /* Proyectos */
-  #proyectos {
-    padding: 40px 0;
-  }
-
+  #proyectos {padding: 40px 0;}
   .subseccion { padding: 0 40px; }
   .subseccion-ancha { padding: 0; }
   .subseccion-ancha > h3 { padding: 0 40px; }
-
-  #proyectos h2 {
-    font-size: 1.5em;
-    padding: 0 20px;
-  }
-
-  #proyectos h3 {
-    font-size: 1.35em;
-  }
-
-  .card-proyecto {
-    border-radius: 24px;
-  }
-
-  .proyecto-imagen {
-    height: 180px;
-    border-radius: 20px 20px 0 0;
-  }
-
-  .proyecto-body {
-    padding: 18px 20px 22px;
-    gap: 10px;
-  }
-
-  .proyecto-body p {
-    font-size: 1em;
-  }
-
-  .lb-media {
-  padding: 56px 56px 16px;
-}
-
+  #proyectos h2 {font-size: 1.5em; padding: 0 20px;}
+  #proyectos h3 {font-size: 1.35em;}
+  .card-proyecto {border-radius: 24px;}
+  .proyecto-imagen {height: 180px; border-radius: 20px 20px 0 0;}
+  .proyecto-body {padding: 18px 20px 22px; gap: 10px;}
+  .proyecto-body p {font-size: 1em;}
+  .lb-media {padding: 56px 56px 16px;}
   /* Contacto */
   #contacto{padding: 40px; }
   .contacto-left{gap:20px; }
@@ -3483,7 +3453,6 @@ header .btn-contacto { display: none; }
   padding: 0;
   margin: 0;
 }
-
 .contacto-links li a {
   display: inline-flex;
   align-items: center;
@@ -3494,7 +3463,6 @@ header .btn-contacto { display: none; }
   text-decoration: none;
   transition: transform 0.2s ease, color 0.25s ease;
 }
-
 .contacto-links li a:hover {
   transform: translateY(-2px);
   color: #fff;
@@ -3517,20 +3485,16 @@ header .btn-contacto { display: none; }
   flex-shrink: 0;
   transition: background 0.25s ease, border-color 0.25s ease;
 }
-
 .icono-contacto svg {
   width: 20px;
   height: 20px;
   fill: #fff;
   display: block;
 }
-
 /* Oculta los textos sin perderlos del HTML */
 .link-text {
   display: none;
 }
-
-
   /* Footer */
   #footer-cta {padding: 30px;}
   #footer-top { padding: 36px 20px; flex-direction: column; align-items: center;}
@@ -3542,13 +3506,10 @@ header .btn-contacto { display: none; }
   .nav-list.activo {display: flex !important;}
 }
 
-
-
 /* ── MÓVIL (≤ 360px) ──────────────────────────────────────────── */
 @media (max-width: 360px) {
 
-   #hero::after {
-  bottom: -45px; 
+#hero::after {
   width: 358px;
   height: 265px; 
   background-image: url('imagenes/rayon-2.png');

@@ -68,7 +68,7 @@ body {
 
 /* ── HEADER ─────────────────────────────────── */
 header {
-  background: rgba(8,8,8,0.85);
+  background: rgba(8, 8, 8, 0.85);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
@@ -77,67 +77,120 @@ header {
   z-index: 1000;
 }
 
+/* Una sola fila: volver | logo centrado | acciones */
 #headerbar {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: 16px 60px;
+  column-gap: 16px;
+  padding: 12px clamp(16px, 5vw, 60px);
 }
 
+/* Logo */
 .icono-header {
-  width: 70px;
-  height: 70px;
+  display: block;
+  width: clamp(48px, 8vw, 70px);
+  height: clamp(48px, 8vw, 70px);
 }
+.icono-header svg { display: block; width: 100%; height: 100%; }
 
+/* Volver */
 .btn-volver {
-  display: flex;
+  justify-self: start;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: rgba(255,255,255,0.55);
+  min-height: 44px;
+  padding: 8px 16px;
+  color: rgba(255, 255, 255, 0.6);
   font-size: 0.8em;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 1.5px;
-  padding: 8px 16px;
   border-radius: 40px;
   border: 1px solid var(--border);
   transition: color 0.25s, border-color 0.25s, background 0.25s;
 }
+.btn-volver svg { flex-shrink: 0; stroke: currentColor; }
 
-.btn-volver:hover {
-  color: var(--rosa);
-  border-color: rgba(221,122,140,0.4);
-  background: rgba(221,122,140,0.06);
-}
-
-.btn-volver svg { 
-  stroke: currentColor; 
-}
-
-.header-meta {
+/* Derecha */
+.header-actions {
+  justify-self: end;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: clamp(10px, 1.5vw, 20px);
 }
+
+.header-meta { display: flex; align-items: center; gap: 12px; }
 
 .caso-tag {
   font-size: 0.7em;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 2px;
+  white-space: nowrap;
   color: var(--rosa);
-  background: rgba(221,122,140,0.1);
-  border: 1px solid rgba(221,122,140,0.25);
+  background: rgba(221, 122, 140, 0.1);
+  border: 1px solid rgba(221, 122, 140, 0.25);
   padding: 5px 12px;
   border-radius: 20px;
 }
 
-.caso-año {
-  font-size: 0.75em;
-  font-weight: 300;
-  color: var(--text-muted);
+.caso-año { font-size: 0.75em; font-weight: 300; color: var(--text-muted); }
+
+/* ES | EN */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.8em;
+  letter-spacing: 0.1em;
+  line-height: 1;
 }
 
+.lang-switch a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 99px;
+  color: rgba(255, 255, 255, 0.7);
+  transition: background 0.2s, color 0.2s;
+}
+
+.lang-switch a[aria-current="page"] {
+  background: rgba(221, 122, 140, 0.2);
+  color: var(--rosa);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* Hover solo con mouse (no se queda pegado en táctil) */
+@media (hover: hover) {
+  .btn-volver:hover {
+    color: var(--rosa);
+    border-color: rgba(221, 122, 140, 0.4);
+    background: rgba(221, 122, 140, 0.06);
+  }
+  .lang-switch a:not([aria-current]):hover {
+    color: var(--rosa);
+    background: rgba(221, 122, 140, 0.1);
+  }
+}
+
+/* Foco visible con teclado */
+header a:focus-visible {
+  outline: 2px solid var(--rosa);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-volver, .lang-switch a { transition: none; }
+}
 /* ── HERO ────────────────────────────────────── */
 #caso-hero {
   background: var(--bg);
@@ -1156,10 +1209,6 @@ header {
 
 /* ─────────────────────────────────────────────────
    768px — Tablets portrait
-   Hero: imagen debajo del texto (columna)
-   Cards: 1 columna
-   Wireframes: 2 columnas
-   Sección label: fila horizontal
 ───────────────────────────────────────────────── */
 @media (max-width: 768px) {
 
@@ -1168,20 +1217,11 @@ header {
   }
 
   /* HEADER */
-  #headerbar {
-    padding: 12px 20px;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
+  #headerbar { column-gap: 8px; padding-block: 8px; }
 
   .icono-header {
     width: 48px;
     height: 48px;
-  }
-
-  .btn-volver {
-    font-size: 0.7em;
-    padding: 6px 12px;
   }
 
   .caso-tag {
@@ -1190,6 +1230,23 @@ header {
 
   .caso-año {
     display: none;
+  }
+
+  .header-meta { display: none; }
+
+  .btn-volver {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  /* texto oculto visualmente, pero lo lee el lector de pantalla */
+  .btn-volver span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   /* HERO — columna */
@@ -1542,6 +1599,9 @@ header {
    360px — Móviles pequeños (ajustes mínimos)
 ───────────────────────────────────────────────── */
 @media (max-width: 360px) {
+
+  .lang-switch { font-size: 0.72em; }
+  .lang-switch a { min-width: 38px; padding: 0 9px; }
 
   .caso-hero-left h1 {
     font-size: 1.8em;

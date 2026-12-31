@@ -354,13 +354,13 @@ h1 {
 }
 
 .hero-sub {
-  font-size: clamp(1.4rem, 3vw, 2.5rem);
+  font-size: clamp(1.4rem, 3vw, 2rem);
   font-weight: 800;
   color: var(--rosa);
   opacity: 0.85;
   text-transform: uppercase;
   text-align: center;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
 }
 
 .hero-right {
